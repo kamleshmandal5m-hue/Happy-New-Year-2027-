@@ -112,6 +112,15 @@ canvas{z-index:0}
 @keyframes skyGlow{0%{opacity:.34}35%{opacity:.17}100%{opacity:0}}
 .poster{background:linear-gradient(180deg,rgba(1,8,24,.84),rgba(3,13,34,.82) 55%,rgba(0,5,18,.88));box-shadow:0 0 24px #70bfff44,inset 0 0 30px #9acfff18}
 
+
+/* fix fireworks visibility: keep particles above translucent poster background */
+body{isolation:isolate;background:radial-gradient(ellipse at 50% 18%,#102b4a 0%,#071426 38%,#01040b 78%,#000 100%)}
+body:before{z-index:-1}
+#skyFlashes{z-index:0}
+canvas#fx{z-index:1}
+main{z-index:2}
+.poster{background:linear-gradient(180deg,rgba(1,8,24,.56),rgba(3,13,34,.50) 55%,rgba(0,5,18,.62));}
+
 </style></head>
 <body><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas><main><section class="poster">
 <div class="crown">👑</div><div class="top-ribbon" id="senderBanner">❤️ <span id="senderName">आपकी तरफ़ से</span> ❤️</div>
