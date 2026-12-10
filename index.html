@@ -17,7 +17,7 @@ h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(32px,8vw,49px);li
 .photo-zone:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff36b,#ff8b21,#ff4fc3,#a86bff,#36dfff,#fff36b);box-shadow:0 0 17px #ffdb65,0 0 34px #f14bc7;animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .photo-frame{position:relative;width:174px;height:174px;border:5px solid #fff2a0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#ffb8df,#6e2d9e 75%);display:grid;place-items:center;color:#fff;text-shadow:0 2px 4px #390044}
-.photo-frame img{width:100%;height:100%;object-fit:cover;display:none}.photo-hint{font-size:13px;font-weight:900;line-height:1.4;padding:12px}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:none}.photo-hint{font-size:13px;font-weight:1000;line-height:1.25;padding:8px;text-align:center;display:grid;place-items:center;width:100%;height:100%}
 .heart-left,.heart-right{position:absolute;top:46%;font-size:34px;filter:drop-shadow(0 0 8px #ff329d);z-index:2}.heart-left{left:3%}.heart-right{right:3%}
 .sides{position:absolute;top:52%;font-size:35px;line-height:1.4;filter:drop-shadow(0 0 8px #ff329d);z-index:-1}.sides.left{left:2%}.sides.right{right:2%}
 .namebox{width:min(92%,420px);margin:7px auto;padding:8px 10px;border:3px solid #ff8bd8;border-radius:18px;background:linear-gradient(90deg,#fff,#ffe5f7);box-shadow:0 0 14px #ff45b8}
@@ -73,7 +73,7 @@ input[type=text]{border-color:#e9a32b;font-size:19px}
   .sub-ribbon{font-size:13px;padding:4px 9px;margin:4px auto}
   .photo-zone{width:112px;height:112px;margin:3px auto 4px}
   .photo-frame{width:100px;height:100px;border-width:4px}
-  .photo-hint{font-size:10px;line-height:1.2;padding:5px}
+  .photo-hint{font-size:11px;line-height:1.2;padding:5px}
   .heart-left,.heart-right{font-size:23px;top:39%}
   .sides{font-size:22px;top:47%;line-height:1.15}
   .photo-actions{margin:2px auto 3px;gap:5px}
@@ -104,7 +104,7 @@ input[type=text]{border-color:#e9a32b;font-size:19px}
 <div class="crown">👑</div><div class="top-ribbon" id="senderBanner">❤️ <span id="senderName">आपकी तरफ़ से</span> ❤️</div>
 <h1>Happy New Year</h1><div class="year">2027</div><div class="sub-ribbon">नए साल की ढेर सारी शुभकामनाएँ 💗</div>
 <div class="heart-left">❤️</div><div class="heart-right">❤️</div><div class="sides left">💖<br>💗</div><div class="sides right">💗<br>💖</div>
-<div class="photo-zone"><div class="photo-frame"><img id="chosenPhoto" alt="आपकी फोटो"><div class="photo-hint" id="photoHint">💖<br>अपनी फोटो से भेजें<br>✨</div></div></div>
+<div class="photo-zone"><div class="photo-frame"><img id="chosenPhoto" alt="आपकी फोटो"><div class="photo-hint" id="photoHint">अपनी फोटो से भेजें</div></div></div>
 <input id="photoInput" type="file" accept="image/*" hidden><div class="photo-actions"><button class="pick" id="pickPhoto">🖼️ अपनी फोटो चुनें</button><button class="clear" id="clearPhoto" style="display:none">हटाएँ</button></div>
 <p class="greeting">नया साल आपके जीवन में खुशियाँ, प्यार और सफलता लेकर आए। हमेशा मुस्कुराते रहिए! ❤️</p>
 <div class="namebox"><label for="person">✍️ अपना नाम लिखें</label><input type="text" id="person" maxlength="35" placeholder="अपना नाम लिखें" autocomplete="off"><div class="preview" id="preview">आपकी तरफ़ से शुभकामनाएँ 🎉</div></div>
