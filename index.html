@@ -180,17 +180,17 @@ canvas#fx{display:block!important;position:fixed!important;inset:0!important;wid
 <h1>Happy New Year</h1><div class="year">2027</div><div class="sub-ribbon">नए साल की ढेर सारी शुभकामनाएँ 💗</div>
 <div class="heart-left">❤️</div><div class="heart-right">❤️</div><div class="sides left">💖<br>💗</div><div class="sides right">💗<br>💖</div>
 <div class="photo-zone"><div class="photo-frame"><img id="chosenPhoto" alt="आपकी फोटो"><div class="photo-hint" id="photoHint">अपनी फोटो से भेजें</div></div></div>
-<input id="photoInput" type="file" accept="image/*" hidden><div class="photo-actions"><button class="pick" id="pickPhoto">🖼️ अपनी फोटो चुनें</button><button class="clear" id="clearPhoto" style="display:none">हटाएँ</button></div>
+<input id="photoInput" type="file" accept="image/*" hidden><div class="photo-actions"><button class="pick" id="pickPhoto">🖼️ फोटो चुनें और सेव करें</button><button class="clear" id="clearPhoto" style="display:none">हटाएँ</button></div>
 <p class="greeting">नया साल आपके जीवन में खुशियाँ, प्यार और सफलता लेकर आए। हमेशा मुस्कुराते रहिए! ❤️</p>
 <div class="namebox"><label for="person">✍️ अपने नाम से भेजें</label><input type="text" id="person" maxlength="35" placeholder="अपने नाम से भेजें" autocomplete="off"><div class="preview" id="preview">✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️</div></div>
 <div class="count"><div class="unit"><div class="num" id="d">00</div><small>दिन</small></div><div class="unit"><div class="num" id="h">00</div><small>घंटे</small></div><div class="unit"><div class="num" id="m">00</div><small>मिनट</small></div><div class="unit"><div class="num" id="s">00</div><small>सेकंड</small></div></div>
 <div class="invite">💝 खुशियाँ बाँटें… 5 दोस्तों को भेजें… 💝</div>
-<button class="share" id="share">🟢 अपने नाम से भेजें</button><br><button class="party" id="party">🎆 आतिशबाजी करें 🎆</button>
+<button class="share" id="share">🟢 WhatsApp पर दोस्तों को भेजें</button><br><button class="party" id="party">🎆 आतिशबाजी करें 🎆</button>
 <div class="footer">🌹 खुशियाँ बाँटो… मुस्कान पाओ… ❤️</div><div class="roses left">🌹🌹<br>🎀</div><div class="roses right">🌹🌹<br>🎀</div>
 </section></main>
 <script>
 (()=>{const SUPABASE_URL='https://iluixipxjjvknoahcodf.supabase.co';const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsdWl4aXB4amp2a25vYWhjb2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjU4NzcsImV4cCI6MjExMTQwMTg3N30.U1dJaIDy0E_qcDaQiGJrSARk5im3ZQYGvFR4ORAXl30';const BUCKET='newyear-photos';
-const params=new URLSearchParams(location.search),sender=params.get('from'),sharedPhoto=params.get('photo');const sbHeaders={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+const params=new URLSearchParams(location.search),sender=params.get('from');let sharedPhoto=params.get('photo');const sbHeaders={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};
 async function trackEvent(event_type){try{await fetch(SUPABASE_URL+'/rest/v1/site_events',{method:'POST',headers:{...sbHeaders,Prefer:'return=minimal'},body:JSON.stringify({event_type,page_path:location.pathname,referrer:document.referrer||null})})}catch(e){}}
 async function loadPublicSettings(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SUPABASE_ANON_KEY}});if(!r.ok)return;const rows=await r.json(),s=rows[0];if(!s)return;document.querySelector('.top-ribbon').innerHTML='❤️ <span id="senderName">'+(document.getElementById('senderName').textContent)+'</span> ❤️';document.querySelector('.sub-ribbon').textContent=s.greeting_text;document.querySelector('.preview').textContent=s.shayari;document.querySelector('.greeting').textContent=s.site_title;window.__fireworksOn=true;}catch(e){}}
 trackEvent('visit');loadPublicSettings();
@@ -202,11 +202,36 @@ if(sharedPhoto){const im=document.getElementById('chosenPhoto');im.src=sharedPho
 name.addEventListener('input',()=>{preview.textContent='✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️'});
 const photoInput=document.getElementById('photoInput'),chosenPhoto=document.getElementById('chosenPhoto'),photoHint=document.getElementById('photoHint'),clearPhoto=document.getElementById('clearPhoto');let selectedPhoto=null;
 document.getElementById('pickPhoto').onclick=()=>photoInput.click();
-photoInput.onchange=()=>{const f=photoInput.files&&photoInput.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('कृपया फोटो चुनें');return}selectedPhoto=f;chosenPhoto.src=URL.createObjectURL(f);chosenPhoto.style.display='block';photoHint.style.display='none';clearPhoto.style.display='inline-block'};
-clearPhoto.onclick=()=>{selectedPhoto=null;photoInput.value='';chosenPhoto.removeAttribute('src');chosenPhoto.style.display='none';photoHint.style.display='block';clearPhoto.style.display='none'};
+let photoObjectUrl=null,photoBusy=false;
+async function compressPhoto(file){
+ const bmp=await createImageBitmap(file);const max=1100,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ const w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale));
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d',{alpha:false}).drawImage(bmp,0,0,w,h);bmp.close();
+ return await new Promise(resolve=>cv.toBlob(blob=>resolve(blob||file),'image/jpeg',.78));
+}
+photoInput.onchange=async()=>{const f=photoInput.files&&photoInput.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('कृपया फोटो चुनें');return}
+ if(photoBusy)return;photoBusy=true;const pick=document.getElementById('pickPhoto');pick.disabled=true;pick.textContent='फोटो सेव हो रही है…';
+ if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=URL.createObjectURL(f);chosenPhoto.src=photoObjectUrl;chosenPhoto.style.display='block';photoHint.style.display='none';clearPhoto.style.display='inline-block';
+ try{const small=await compressPhoto(f);sharedPhoto=await uploadPhoto(small);selectedPhoto=null;pick.textContent='✅ फोटो सेव हो गई';}
+ catch(e){sharedPhoto=null;selectedPhoto=f;pick.textContent='⚠️ दोबारा फोटो चुनें';alert('फोटो सेव नहीं हुई। इंटरनेट या फोटो स्टोरेज जाँचें। '+e.message);}
+ finally{photoBusy=false;pick.disabled=false;}
+};
+clearPhoto.onclick=()=>{sharedPhoto=null;selectedPhoto=null;photoInput.value='';if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=null;}chosenPhoto.removeAttribute('src');chosenPhoto.style.display='none';photoHint.style.display='block';clearPhoto.style.display='none';document.getElementById('pickPhoto').textContent='🖼️ अपनी फोटो चुनें';};
 const target=new Date(2027,0,1).getTime();function tick(){let x=Math.max(0,target-Date.now());const vals=[Math.floor(x/86400000),Math.floor(x/3600000)%24,Math.floor(x/60000)%60,Math.floor(x/1000)%60];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(!x)document.querySelector('.invite').textContent='🎉 नया साल आ गया! 🎉'}tick();setInterval(tick,1000);
 async function uploadPhoto(file){if(!SUPABASE_URL||!SUPABASE_ANON_KEY)throw new Error('फोटो स्टोरेज सेटिंग उपलब्ध नहीं है।');const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase()||'jpg';const path=crypto.randomUUID()+'.'+ext;const endpoint=SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/'+BUCKET+'/'+path;const res=await fetch(endpoint,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':file.type||'image/jpeg','x-upsert':'false'},body:file});if(!res.ok)throw new Error('फोटो अपलोड नहीं हुई। Storage bucket और upload permission जाँचें।');await trackEvent('photo_upload');return SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/public/'+BUCKET+'/'+path}
-document.getElementById('share').onclick=async()=>{trackEvent('share_click');const n=name.value.trim();if(!n){name.focus();alert('पहले अपना नाम लिखें, फिर अपने नाम से शुभकामना भेजें।');return}const btn=document.getElementById('share');btn.disabled=true;btn.textContent='फोटो सेव हो रही है…';try{let photoUrl=sharedPhoto;if(selectedPhoto)photoUrl=await uploadPhoto(selectedPhoto);const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('from',n);if(photoUrl)u.searchParams.set('photo',photoUrl);const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।\n\nयहाँ खोलें: '+u.toString();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent='🟢 अपने नाम से भेजें'}};
+document.getElementById('share').onclick=async()=>{
+ trackEvent('share_click');const n=name.value.trim();if(!n){name.focus();alert('पहले अपना नाम लिखें, फिर अपने नाम से शुभकामना भेजें।');return}
+ if(photoBusy){alert('फोटो सेव हो रही है, बस एक पल रुकें।');return}
+ const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('from',n);if(sharedPhoto)u.searchParams.set('photo',sharedPhoto);
+ const pageUrl=u.toString();const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।';
+ const shareData={title:'Happy New Year 2027',text:msg,url:pageUrl};
+ const btn=document.getElementById('share');btn.disabled=true;btn.textContent='शेयर खुल रहा है…';
+ try{
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(shareData))){await navigator.share(shareData);}
+  else{location.href='https://wa.me/?text='+encodeURIComponent(msg+'\\n\\n'+pageUrl);}
+ }catch(e){if(e&&e.name!=='AbortError'){location.href='https://wa.me/?text='+encodeURIComponent(msg+'\\n\\n'+pageUrl);}}
+ finally{btn.disabled=false;btn.textContent='🟢 WhatsApp पर दोस्तों को भेजें';}
+}
 const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d',{alpha:true});
 let W=0,H=0,DPR=1,rockets=[],particles=[],flashes=[],kind=0,lastLaunch=0,lastFrame=0,raf=0;
 const palettes=[['#fff2bd','#ffcf42','#ff8b22'],['#ffffff','#ff365f','#ff9cbb'],['#d9fff0','#35ff9b','#00b9a8'],['#e8f7ff','#43caff','#286cff'],['#fff0ff','#ff55d4','#a84cff'],['#fff7cf','#ffffff','#ffc247'],['#f4eaff','#b58aff','#754cff'],['#fff0d7','#ff8c35','#ffdf58'],['#ffffff','#fff1a8','#ffcf42'],['#e8ffff','#55f4ff','#388cff']];
