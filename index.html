@@ -184,8 +184,8 @@ canvas#fx{display:block!important;position:fixed!important;inset:0!important;wid
 <p class="greeting">नया साल आपके जीवन में खुशियाँ, प्यार और सफलता लेकर आए। हमेशा मुस्कुराते रहिए! ❤️</p>
 <div class="namebox"><label for="person">✍️ अपने नाम से भेजें</label><input type="text" id="person" maxlength="35" placeholder="अपने नाम से भेजें" autocomplete="off"><div class="preview" id="preview">✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️</div></div>
 <div class="count"><div class="unit"><div class="num" id="d">00</div><small>दिन</small></div><div class="unit"><div class="num" id="h">00</div><small>घंटे</small></div><div class="unit"><div class="num" id="m">00</div><small>मिनट</small></div><div class="unit"><div class="num" id="s">00</div><small>सेकंड</small></div></div>
-<div class="invite">💝 खुशियाँ बाँटें… 5 दोस्तों को भेजें… 💝</div>
-<button class="share" id="share">🟢 5 दोस्तों को भेजें</button><br><button class="party" id="party">🎆 आतिशबाजी करें 🎆</button>
+<div class="invite">💝 5 दोस्तों को भेजें और ₹200 इनाम पाएं 💝</div>
+<button class="share" id="share">🟢 5 दोस्तों को भेजें और ₹200 इनाम पाएं</button><br><button class="party" id="party">🎆 आतिशबाजी करें 🎆</button>
 <div class="footer">🌹 खुशियाँ बाँटो… मुस्कान पाओ… ❤️</div><div class="roses left">🌹🌹<br>🎀</div><div class="roses right">🌹🌹<br>🎀</div>
 </section></main>
 <script>
@@ -230,7 +230,7 @@ document.getElementById('share').onclick=async()=>{
   if(navigator.share&&(!navigator.canShare||navigator.canShare(shareData))){await navigator.share(shareData);}
   else{location.href='https://wa.me/?text='+encodeURIComponent(msg+'\\n\\n'+pageUrl);}
  }catch(e){if(e&&e.name!=='AbortError'){location.href='https://wa.me/?text='+encodeURIComponent(msg+'\\n\\n'+pageUrl);}}
- finally{btn.disabled=false;btn.textContent='🟢 WhatsApp पर दोस्तों को भेजें';}
+ finally{btn.disabled=false;btn.textContent='🟢 5 दोस्तों को भेजें और ₹200 इनाम पाएं';}
 }
 const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d',{alpha:true});
 let W=0,H=0,DPR=1,rockets=[],particles=[],flashes=[],kind=0,lastLaunch=0,lastFrame=0,raf=0;
