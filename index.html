@@ -152,30 +152,36 @@ clearPhoto.onclick=()=>{selectedPhoto=null;photoInput.value='';chosenPhoto.remov
 const target=new Date(2027,0,1).getTime();function tick(){let x=Math.max(0,target-Date.now());const vals=[Math.floor(x/86400000),Math.floor(x/3600000)%24,Math.floor(x/60000)%60,Math.floor(x/1000)%60];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(!x)document.querySelector('.invite').textContent='🎉 नया साल आ गया! 🎉'}tick();setInterval(tick,1000);
 async function uploadPhoto(file){if(!SUPABASE_URL||!SUPABASE_ANON_KEY)throw new Error('फोटो स्टोरेज सेटिंग उपलब्ध नहीं है।');const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase()||'jpg';const path=crypto.randomUUID()+'.'+ext;const endpoint=SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/'+BUCKET+'/'+path;const res=await fetch(endpoint,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':file.type||'image/jpeg','x-upsert':'false'},body:file});if(!res.ok)throw new Error('फोटो अपलोड नहीं हुई। Storage bucket और upload permission जाँचें।');await trackEvent('photo_upload');return SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/public/'+BUCKET+'/'+path}
 document.getElementById('share').onclick=async()=>{trackEvent('share_click');const n=name.value.trim();if(!n){name.focus();alert('पहले अपना नाम लिखें, फिर अपने नाम से शुभकामना भेजें।');return}const btn=document.getElementById('share');btn.disabled=true;btn.textContent='फोटो सेव हो रही है…';try{let photoUrl=sharedPhoto;if(selectedPhoto)photoUrl=await uploadPhoto(selectedPhoto);const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('from',n);if(photoUrl)u.searchParams.set('photo',photoUrl);const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।\n\nयहाँ खोलें: '+u.toString();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent='🟢 अपने नाम से भेजें'}};
-const c=document.getElementById('fx'),ctx=c.getContext('2d');let W,H,D=1,parts=[],rockets=[],bursts=[],lastLaunch=0;
-function size(){D=Math.min(devicePixelRatio||1,2);W=c.width=Math.floor(innerWidth*D);H=c.height=Math.floor(innerHeight*D);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';ctx.setTransform(1,0,0,1,0,0)}addEventListener('resize',size);size();
-const palette=['#ffd447','#ffb51b','#ff3b35','#39ff70','#ffe9a3','#ff4b9b','#49baff'];
-function launch(x=Math.random()*W*.76+W*.12,targetY=H*(.24+Math.random()*.19)){const col=palette[Math.floor(Math.random()*palette.length)];rockets.push({x,y:H+12*D,vx:(Math.random()-.5)*1.05*D,vy:-(14+Math.random()*3.5)*D,targetY,color:col})}
-function spark(x,y,vx,vy,life,color,size){parts.push({x,y,px:x,py:y,vx,vy,life,max:life,color,size:size*D,twinkle:true})}
+const c=document.getElementById('fx'),ctx=c.getContext('2d',{alpha:true,desynchronized:true});let W=0,H=0,D=1,parts=[],rockets=[],bursts=[],lastLaunch=0,lastFrame=0,partyQueue=0;
+function size(){D=Math.min(devicePixelRatio||1,1.25);W=Math.floor(innerWidth*D);H=Math.floor(innerHeight*D);c.width=W;c.height=H;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}addEventListener('resize',size,{passive:true});size();
+const palette=['#ffd34e','#ff493d','#54ff86','#4bcaff','#ff65cf','#fff0b2'];
+function launch(x,targetY){const col=palette[(Math.random()*palette.length)|0];rockets.push({x:x??W*(.12+Math.random()*.76),y:H+8*D,vx:(Math.random()-.5)*.65*D,vy:-(10.5+Math.random()*1.8)*D,targetY:targetY??H*(.24+Math.random()*.2),color:col})}
+function addSpark(x,y,angle,speed,life,color,width){const vx=Math.cos(angle)*speed*D,vy=Math.sin(angle)*speed*D;parts.push({x,y,px:x,py:y,vx,vy,life,max:life,color,width:width*D})}
 function explode(x,y,color){
- bursts.push({x,y,color,life:38,max:38});
- const turn=Math.random()*Math.PI*2;
- const rings=[{n:170,speed:14.5,life:185,color:'#ffd447',size:4.1},{n:190,speed:10.8,life:215,color:'#ffb51b',size:3.5},{n:150,speed:7.2,life:235,color:'#fff0b0',size:3.0}];
- rings.forEach((ring,ri)=>{for(let i=0;i<ring.n;i++){const ang=turn+Math.PI*2*i/ring.n+(Math.random()-.5)*.012,sp=ring.speed*D*(.88+Math.random()*.24);let col=ring.color;if(ri===1&&i%7===0)col='#ff3b35';if(ri===2&&i%9===0)col='#39ff70';spark(x,y,Math.cos(ang)*sp,Math.sin(ang)*sp,ring.life+Math.random()*45,col,ring.size)}});
- for(let i=0;i<100;i++){const ang=turn+Math.PI*2*i/100,sp=(13+Math.random()*3)*D;spark(x,y,Math.cos(ang)*sp,Math.sin(ang)*sp,165+Math.random()*35,'#fffbdc',3.7)}
- for(let i=0;i<120;i++){const ang=Math.random()*Math.PI*2,sp=(2+Math.random()*7)*D,col=['#ff3b35','#39ff70','#ff4b9b','#49baff','#ffd447'][i%5];spark(x,y,Math.cos(ang)*sp,Math.sin(ang)*sp,110+Math.random()*105,col,1.8+Math.random()*1.7)}
- // Fine golden willow tails make the burst hang in the sky like a grand festival shell.
- for(let i=0;i<52;i++){const ang=Math.PI*2*i/52+turn,sp=(4+Math.random()*3)*D;spark(x,y,Math.cos(ang)*sp,Math.sin(ang)*sp,260+Math.random()*55,'#ffcf48',2.1)}
+ bursts.push({x,y,life:24,max:24});
+ const rot=Math.random()*Math.PI*2;
+ // One broad chrysanthemum ring, one softer inner ring, plus long golden willow trails.
+ const rings=[{n:92,s:8.6,l:115,c:color,w:2.5},{n:72,s:5.4,l:145,c:'#ffd66b',w:2.1}];
+ for(const ring of rings)for(let i=0;i<ring.n;i++)addSpark(x,y,rot+i*Math.PI*2/ring.n,ring.s*(.82+Math.random()*.3),ring.l+Math.random()*28,ring.c,ring.w);
+ for(let i=0;i<34;i++)addSpark(x,y,rot+i*Math.PI*2/34,3.4+Math.random()*1.3,205+Math.random()*30,'#ffe3a0',1.7);
+ for(let i=0;i<30;i++)addSpark(x,y,Math.random()*Math.PI*2,1.5+Math.random()*4,75+Math.random()*45,palette[(Math.random()*palette.length)|0],1.3);
 }
 function draw(t){
+ if(document.hidden){lastFrame=t;requestAnimationFrame(draw);return}
+ const dt=Math.min(2,(t-lastFrame)/16.67||1);lastFrame=t;
  ctx.clearRect(0,0,W,H);
- if(window.__fireworksOn!==false&&t-lastLaunch>700+Math.random()*650){launch();lastLaunch=t}
- for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.052*D;ctx.beginPath();ctx.moveTo(r.x,r.y+18*D);ctx.lineTo(r.x-r.vx*2,r.y-r.vy*2);ctx.strokeStyle=r.color;ctx.lineWidth=4*D;ctx.shadowBlur=25*D;ctx.shadowColor=r.color;ctx.stroke();ctx.shadowBlur=0;if(r.y<=r.targetY){explode(r.x,r.y,r.color);rockets.splice(i,1)}}
- bursts=bursts.filter(b=>b.life>0);
- for(const b of bursts){const p=b.life/b.max,radius=(1-p)*Math.min(W,H)*.62;const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,Math.max(1,radius));g.addColorStop(0,'rgba(255,255,235,'+(p*.72)+')');g.addColorStop(.22,'rgba(255,190,55,'+(p*.25)+')');g.addColorStop(1,'rgba(255,160,30,0)');ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(b.x-radius,b.y-radius,radius*2,radius*2);ctx.globalCompositeOperation='source-over';b.life--}
+ if(window.__fireworksOn!==false&&t-lastLaunch>1850+Math.random()*650){launch();lastLaunch=t}
+ for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=.045*D*dt;ctx.beginPath();ctx.moveTo(r.x,r.y+12*D);ctx.lineTo(r.x-r.vx*1.2,r.y-r.vy*1.2);ctx.strokeStyle=r.color;ctx.lineWidth=2.4*D;ctx.shadowBlur=7*D;ctx.shadowColor=r.color;ctx.stroke();ctx.shadowBlur=0;if(r.y<=r.targetY){explode(r.x,r.y,r.color);rockets.splice(i,1)}}
+ for(const b of bursts){const p=b.life/b.max,rad=(1-p)*Math.min(W,H)*.38;const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,Math.max(1,rad));g.addColorStop(0,'rgba(255,250,220,'+(p*.45)+')');g.addColorStop(.25,'rgba(255,190,80,'+(p*.18)+')');g.addColorStop(1,'rgba(255,150,40,0)');ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(b.x-rad,b.y-rad,rad*2,rad*2);b.life-=dt}bursts=bursts.filter(b=>b.life>0);
+ // Batch sparks by color; avoid expensive per-particle shadow blur.
+ const groups=new Map();
+ for(const p of parts){p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.994,dt);p.vy=p.vy*Math.pow(.994,dt)+.035*D*dt;p.life-=dt;if(p.life<=0)continue;let g=groups.get(p.color);if(!g){g=[];groups.set(p.color,g)}g.push(p)}
  parts=parts.filter(p=>p.life>0);
- for(const p of parts){p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.993;p.vy=p.vy*.993+.047*D;p.life--;const alpha=Math.max(0,p.life/p.max);ctx.globalAlpha=alpha*(p.twinkle&&Math.random()>.3?.62:1);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.shadowBlur=22*D;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.shadowBlur=0}
- ctx.globalAlpha=1;requestAnimationFrame(draw)
+ ctx.globalCompositeOperation='lighter';
+ for(const [color,list] of groups){ctx.beginPath();for(const p of list){ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y)}ctx.strokeStyle=color;ctx.globalAlpha=.82;ctx.lineWidth=2*D;ctx.stroke()}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ requestAnimationFrame(draw)
 }
-requestAnimationFrame(draw);document.getElementById('party').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>launch(W*(.12+Math.random()*.76),H*(.12+Math.random()*.42)),i*180)}})();
-</script></body></html>
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastFrame=performance.now();requestAnimationFrame(draw)}});
+requestAnimationFrame(draw);
+document.getElementById('party').onclick=()=>{launch(W*.28,H*.3);launch(W*.5,H*.22);launch(W*.72,H*.3)};</script></body></html>
