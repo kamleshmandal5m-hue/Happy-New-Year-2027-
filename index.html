@@ -107,7 +107,7 @@ input[type=text]{border-color:#e9a32b;font-size:19px}
 <div class="photo-zone"><div class="photo-frame"><img id="chosenPhoto" alt="आपकी फोटो"><div class="photo-hint" id="photoHint">अपनी फोटो से भेजें</div></div></div>
 <input id="photoInput" type="file" accept="image/*" hidden><div class="photo-actions"><button class="pick" id="pickPhoto">🖼️ अपनी फोटो चुनें</button><button class="clear" id="clearPhoto" style="display:none">हटाएँ</button></div>
 <p class="greeting">नया साल आपके जीवन में खुशियाँ, प्यार और सफलता लेकर आए। हमेशा मुस्कुराते रहिए! ❤️</p>
-<div class="namebox"><label for="person">✍️ अपना नाम लिखें</label><input type="text" id="person" maxlength="35" placeholder="अपना नाम लिखें" autocomplete="off"><div class="preview" id="preview">आपकी तरफ़ से शुभकामनाएँ 🎉</div></div>
+<div class="namebox"><label for="person">✍️ अपने नाम से भेजें</label><input type="text" id="person" maxlength="35" placeholder="अपने नाम से भेजें" autocomplete="off"><div class="preview" id="preview">✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️</div></div>
 <div class="count"><div class="unit"><div class="num" id="d">00</div><small>दिन</small></div><div class="unit"><div class="num" id="h">00</div><small>घंटे</small></div><div class="unit"><div class="num" id="m">00</div><small>मिनट</small></div><div class="unit"><div class="num" id="s">00</div><small>सेकंड</small></div></div>
 <div class="invite">💝 खुशियाँ बाँटें… 5 दोस्तों को भेजें… 💝</div>
 <button class="share" id="share">🟢 अपने नाम से भेजें</button><br><button class="party" id="party">🎆 आतिशबाजी करें 🎆</button>
@@ -118,7 +118,7 @@ input[type=text]{border-color:#e9a32b;font-size:19px}
 const params=new URLSearchParams(location.search),sender=params.get('from'),sharedPhoto=params.get('photo');const name=document.getElementById('person'),preview=document.getElementById('preview');
 if(sender)document.getElementById('senderName').textContent=sender+' की तरफ़ से';
 if(sharedPhoto){const im=document.getElementById('chosenPhoto');im.src=sharedPhoto;im.style.display='block';document.getElementById('photoHint').style.display='none'}
-name.addEventListener('input',()=>{const n=name.value.trim();preview.textContent=n?n+' की तरफ़ से शुभकामनाएँ 🎉':'आपकी तरफ़ से शुभकामनाएँ 🎉'});
+name.addEventListener('input',()=>{preview.textContent='✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️'});
 const photoInput=document.getElementById('photoInput'),chosenPhoto=document.getElementById('chosenPhoto'),photoHint=document.getElementById('photoHint'),clearPhoto=document.getElementById('clearPhoto');let selectedPhoto=null;
 document.getElementById('pickPhoto').onclick=()=>photoInput.click();
 photoInput.onchange=()=>{const f=photoInput.files&&photoInput.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('कृपया फोटो चुनें');return}selectedPhoto=f;chosenPhoto.src=URL.createObjectURL(f);chosenPhoto.style.display='block';photoHint.style.display='none';clearPhoto.style.display='inline-block'};
