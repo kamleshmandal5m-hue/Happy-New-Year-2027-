@@ -156,8 +156,31 @@ const c=document.getElementById('fx'),ctx=c.getContext('2d');let W,H,parts=[],ro
 function size(){W=c.width=Math.floor(innerWidth*devicePixelRatio);H=c.height=Math.floor(innerHeight*devicePixelRatio);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';ctx.setTransform(1,0,0,1,0,0)}addEventListener('resize',size);size();
 const palette=['#fff2a6','#ff4545','#45ff8a','#55c8ff','#ff63d7','#ffd34f','#bd8cff'];
 function launch(x=Math.random()*W*.8+W*.1,targetY=H*(.16+Math.random()*.38)){const col=palette[Math.floor(Math.random()*palette.length)];rockets.push({x,y:H+8,vx:(Math.random()-.5)*1.3,vy:-(8+Math.random()*3),targetY,color:col,trail:[]})}
-function explode(x,y,color){const count=95+Math.floor(Math.random()*65),shape=Math.random();for(let i=0;i<count;i++){let a=Math.PI*2*i/count+(Math.random()-.5)*.08;let speed=(shape<.25?2.2:shape<.5?3.2:1.2)+Math.random()*2.7;if(shape<.25)a=Math.round(a/(Math.PI/4))*(Math.PI/4)+(Math.random()-.5)*.12;parts.push({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:65+Math.random()*45,max:110,color, size:.8+Math.random()*1.8,decay:.012+Math.random()*.006,twinkle:Math.random()>.72})}
-for(let i=0;i<18;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*3;parts.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:35+Math.random()*35,max:70,color:'#fff8dc',size:1+Math.random(),decay:.025,twinkle:true})}}
+function explode(x,y,color){
+  // Layered chrysanthemum: crisp circular rings, radial spokes and glittering tails.
+  const rotation=Math.random()*Math.PI*2;
+  const rings=[{n:72,r:5,speed:3.25,life:100},{n:108,r:9,speed:2.45,life:115},{n:48,r:13,speed:1.65,life:125}];
+  for(let ri=0;ri<rings.length;ri++){
+    const ring=rings[ri];
+    for(let i=0;i<ring.n;i++){
+      const a=rotation+Math.PI*2*i/ring.n+(Math.random()-.5)*.025;
+      const sp=ring.speed*(.88+Math.random()*.22);
+      const v=Math.cos(a)*sp, w=Math.sin(a)*sp;
+      parts.push({x,y,px:x,py:y,vx:v,vy:w,life:ring.life+Math.random()*22,max:145,color,size:ri===0?1.65:1.15,twinkle:Math.random()>.58});
+    }
+  }
+  // Bright spokes between the rings create a clean, symmetrical firework flower.
+  for(let i=0;i<24;i++){
+    const a=rotation+Math.PI*2*i/24;
+    const sp=3.8+Math.random()*.7;
+    parts.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:80+Math.random()*25,max:105,color:'#fff7d5',size:1.8,twinkle:true});
+  }
+  // Fine white-gold glitter fills the centre and gives the burst a sparkling core.
+  for(let i=0;i<42;i++){
+    const a=Math.random()*Math.PI*2,sp=.5+Math.random()*2.1;
+    parts.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:45+Math.random()*50,max:95,color:'#fff9e8',size:.8+Math.random()*1.2,twinkle:true});
+  }
+}
 function draw(t){ctx.clearRect(0,0,W,H);if(window.__fireworksOn!==false&&t-lastLaunch>1050+Math.random()*850){launch();lastLaunch=t}
 rockets=rockets.filter(r=>r.y>r.targetY);for(const r of rockets){r.trail.push({x:r.x,y:r.y});if(r.trail.length>9)r.trail.shift();r.x+=r.vx;r.y+=r.vy;r.vy+=.035;ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-r.vx*2,r.y-r.vy*2);ctx.strokeStyle=r.color;ctx.lineWidth=2;ctx.shadowBlur=10;ctx.shadowColor=r.color;ctx.stroke();ctx.shadowBlur=0;if(r.y<=r.targetY){explode(r.x,r.y,r.color);rockets=rockets.filter(q=>q!==r)}}
 parts=parts.filter(p=>p.life>0);for(const p of parts){p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.045;p.life-=1;const alpha=Math.max(0,p.life/p.max);ctx.globalAlpha=alpha*(p.twinkle&&Math.random()>.5?.45:1);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.shadowBlur=8;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.shadowBlur=0}ctx.globalAlpha=1;requestAnimationFrame(draw)}requestAnimationFrame(draw);document.getElementById('party').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>launch(W*(.12+Math.random()*.76),H*(.12+Math.random()*.42)),i*180)}})();
