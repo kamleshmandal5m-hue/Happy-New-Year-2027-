@@ -749,3 +749,22 @@ document.getElementById('party').onclick=()=>{launch(.2);setTimeout(()=>launch(.
 
 })();
 </script></body></html>
+
+/* Clean full-screen black sky: remove the wide galaxy band and the filled poster panel.
+   Keep all poster text, heart outline, buttons, photo frame and icons in place. */
+html,body{background:#000!important}
+body:before{background-image:radial-gradient(1px 1px at 12% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 27% 68%,#bfe5ff 98%,transparent),radial-gradient(1.4px 1.4px at 78% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 79%,#d8c9ff 98%,transparent)!important;background-size:100% 100%!important;opacity:.55!important}
+#galaxy-sky{background:#000!important}
+#galaxy-sky:before{display:none!important}
+#galaxy-sky:after{
+ background-image:radial-gradient(1.3px 1.3px at 12% 25%,#fff 98%,transparent),radial-gradient(1px 1px at 27% 68%,#b9dfff 98%,transparent),radial-gradient(1.4px 1.4px at 78% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 79%,#e5d5ff 98%,transparent),radial-gradient(1px 1px at 53% 49%,#fff 98%,transparent)!important;
+ background-size:100% 100%!important;opacity:.72!important;animation:none!important
+}
+.poster{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
+.poster:before{display:none!important}
+
