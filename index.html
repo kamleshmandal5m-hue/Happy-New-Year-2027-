@@ -621,36 +621,66 @@ main{position:relative;z-index:2!important}
 }
 /* Keep the reference heart outline and typography untouched. */
 
-/* Final correction: CSS must live inside the document style block.
-   Remove the horizontal galaxy ribbon and the filled panel so the black sky
-   is visible behind the original heart, words and controls. */
+/* Deep black space background: dense stars, soft Milky Way clouds, and moon.
+   Keep the galaxy diffuse across the full sky; never draw a horizontal ribbon. */
 html,body{background:#000!important}
+body{background:#000!important;isolation:isolate}
 body:before{
  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
  background-image:
- radial-gradient(1.3px 1.3px at 12% 25%,#fff 98%,transparent),
- radial-gradient(1px 1px at 27% 68%,#b9dfff 98%,transparent),
- radial-gradient(1.4px 1.4px at 78% 22%,#fff 98%,transparent),
- radial-gradient(1px 1px at 88% 79%,#e5d5ff 98%,transparent),
- radial-gradient(1px 1px at 53% 49%,#fff 98%,transparent);
- background-size:100% 100%;opacity:.62
+ radial-gradient(1.4px 1.4px at 4% 8%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 11% 32%,#d8eaff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 19% 76%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 26% 13%,#fff 98%,transparent),
+ radial-gradient(1.3px 1.3px at 34% 48%,#c9e4ff 98%,transparent),
+ radial-gradient(1px 1px at 42% 88%,#fff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 51% 22%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 59% 66%,#e8d9ff 98%,transparent),
+ radial-gradient(1.4px 1.4px at 68% 9%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 76% 42%,#d9ecff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 84% 82%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 94% 25%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 7% 91%,#b8d7ff 98%,transparent),
+ radial-gradient(1px 1px at 31% 29%,#fff 98%,transparent),
+ radial-gradient(1.2px 1.2px at 47% 57%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 72% 94%,#fff 98%,transparent);
+ background-size:100% 100%;opacity:.92
 }
-#galaxy-sky{background:#000!important;z-index:0!important}
-#galaxy-sky:before{display:none!important}
+#galaxy-sky{position:fixed!important;inset:0!important;z-index:0!important;background:#000!important;overflow:hidden;pointer-events:none}
+#galaxy-sky:before{
+ content:"";position:absolute;inset:-18%;width:auto;height:auto;left:auto;top:auto;transform:none;border-radius:0;
+ background:
+ radial-gradient(ellipse at 18% 24%,rgba(65,105,210,.27),transparent 29%),
+ radial-gradient(ellipse at 76% 31%,rgba(120,54,170,.23),transparent 27%),
+ radial-gradient(ellipse at 43% 73%,rgba(34,112,185,.22),transparent 32%),
+ radial-gradient(ellipse at 88% 78%,rgba(76,42,140,.18),transparent 24%),
+ radial-gradient(ellipse at 50% 48%,rgba(90,110,190,.12),transparent 46%);
+ filter:blur(28px);opacity:.9
+}
 #galaxy-sky:after{
+ content:"";position:absolute;inset:0;
  background-image:
- radial-gradient(1.3px 1.3px at 18% 42%,#fff 98%,transparent),
- radial-gradient(1px 1px at 39% 16%,#b9dfff 98%,transparent),
- radial-gradient(1.4px 1.4px at 68% 57%,#fff 98%,transparent),
- radial-gradient(1px 1px at 91% 31%,#e5d5ff 98%,transparent)!important;
- background-size:100% 100%!important;opacity:.45!important;animation:none!important
+ radial-gradient(1.2px 1.2px at 14% 17%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 23% 59%,#d9eaff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 38% 11%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 48% 82%,#fff 98%,transparent),
+ radial-gradient(1.4px 1.4px at 63% 37%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 74% 67%,#d8dfff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 89% 13%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 96% 53%,#fff 98%,transparent),
+ radial-gradient(ellipse at 25% 38%,rgba(55,93,180,.15),transparent 22%),
+ radial-gradient(ellipse at 72% 62%,rgba(105,53,160,.14),transparent 25%);
+ background-size:100% 100%;opacity:.9;animation:galaxyPulse 7s ease-in-out infinite alternate
 }
+@keyframes galaxyPulse{from{filter:brightness(.8) saturate(1.05)}to{filter:brightness(1.35) saturate(1.3)}}
+#galaxy-sky .meteor{z-index:1}
+.moon{z-index:1!important;top:7vh;right:10vw;box-shadow:0 0 22px 8px #d7e9ff77,0 0 90px 32px #8cbcff35}
+#skyFlashes{z-index:1}
 main{position:relative!important;z-index:2!important;background:transparent!important}
 .poster,.poster:before{
  background:transparent!important;border:0!important;border-radius:0!important;
  box-shadow:none!important;
 }
-
 </style></head>
 <body><div id="galaxy-sky" aria-hidden="true"><i class="meteor" style="--top:18%;--speed:5.8s;--delay:-2s"></i><i class="meteor" style="--top:42%;--speed:7.2s;--delay:-5s"></i><i class="meteor" style="--top:69%;--speed:6.4s;--delay:-1s"></i></div><div id="galaxy-pops" aria-hidden="true"><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i></div><div class="balloon-trip left-trip" aria-hidden="true"><svg class="balloon-art" viewBox="0 0 90 112"><defs><radialGradient id="bal" cx="32%" cy="24%"><stop stop-color="#fff9e9"/><stop offset=".22" stop-color="#ffb9e7"/><stop offset=".65" stop-color="#e62b9a"/><stop offset="1" stop-color="#8b145e"/></radialGradient><linearGradient id="shine" x2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M45 4C18 4 5 23 9 49c3 22 21 39 36 48 15-9 33-26 36-48C85 23 72 4 45 4Z" fill="url(#bal)" stroke="#ffe5f6" stroke-width="1.5"/><path d="M27 13C14 22 13 39 19 53" fill="none" stroke="url(#shine)" stroke-width="6" stroke-linecap="round"/><path d="M40 96l5 7 5-7" fill="#d92c8e"/><ellipse cx="45" cy="48" rx="25" ry="32" fill="#fff" opacity=".08"/></svg><span class="balloon-cord"></span><svg class="monkey-art" viewBox="0 0 100 100"><defs><radialGradient id="fur" cx="35%" cy="25%"><stop stop-color="#bd8752"/><stop offset=".6" stop-color="#75401f"/><stop offset="1" stop-color="#3d2015"/></radialGradient><radialGradient id="face" cx="42%" cy="32%"><stop stop-color="#f5d4a0"/><stop offset=".75" stop-color="#c58a59"/><stop offset="1" stop-color="#87502f"/></radialGradient></defs><path d="M43 53Q19 61 24 86q5 11 18 4l10-17" fill="none" stroke="#75401f" stroke-width="9" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="22" ry="26" fill="url(#fur)"/><ellipse cx="49" cy="70" rx="12" ry="18" fill="#a66b3e"/><path d="M35 55Q20 40 18 23Q15 12 23 9Q31 7 34 21L43 43" fill="none" stroke="#75401f" stroke-width="8" stroke-linecap="round"/><path d="M34 22Q42 15 47 22" fill="none" stroke="#c18a53" stroke-width="5" stroke-linecap="round"/><path d="M58 54Q75 46 75 27" fill="none" stroke="#75401f" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="33" r="24" fill="url(#fur)"/><circle cx="26" cy="34" r="10" fill="#75401f"/><circle cx="74" cy="34" r="10" fill="#75401f"/><circle cx="26" cy="34" r="5.5" fill="#e9b77e"/><circle cx="74" cy="34" r="5.5" fill="#e9b77e"/><ellipse cx="50" cy="39" rx="17" ry="18" fill="url(#face)"/><ellipse cx="43" cy="33" rx="3.2" ry="4" fill="#21140e"/><ellipse cx="57" cy="33" rx="3.2" ry="4" fill="#21140e"/><circle cx="44" cy="32" r="1" fill="#fff"/><circle cx="58" cy="32" r="1" fill="#fff"/><ellipse cx="50" cy="45" rx="8" ry="5.5" fill="#59301f"/><ellipse cx="50" cy="43" rx="3" ry="2" fill="#17100c"/><path d="M44 50q6 5 12 0" fill="none" stroke="#5c3020" stroke-width="1.5" stroke-linecap="round"/><path d="M40 23q-5-6-10-4M60 23q5-6 10-4" fill="none" stroke="#d3a16c" stroke-width="2" stroke-linecap="round"/><path d="M64 55q7-2 8-10" fill="none" stroke="#d6a16c" stroke-width="5" stroke-linecap="round"/><path d="M72 47l-3-4m3 4 4-3" stroke="#d6a16c" stroke-width="3" stroke-linecap="round"/></svg></div><div class="balloon-trip right-trip" aria-hidden="true"><svg class="balloon-art" viewBox="0 0 90 112"><defs><radialGradient id="bal2" cx="32%" cy="24%"><stop stop-color="#fff9e9"/><stop offset=".22" stop-color="#baf6ff"/><stop offset=".65" stop-color="#237fe8"/><stop offset="1" stop-color="#123a9b"/></radialGradient></defs><path d="M45 4C18 4 5 23 9 49c3 22 21 39 36 48 15-9 33-26 36-48C85 23 72 4 45 4Z" fill="url(#bal2)" stroke="#e5faff" stroke-width="1.5"/><path d="M27 13C14 22 13 39 19 53" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6" stroke-linecap="round"/><path d="M40 96l5 7 5-7" fill="#237fe8"/></svg><span class="balloon-cord"></span><svg class="monkey-art" viewBox="0 0 100 100"><use href="#monkeyTemplate"/></svg></div><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
 <main><section class="poster">
