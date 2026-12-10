@@ -166,7 +166,7 @@ function explode(x,y,color){
 }
 function draw(t){
  if(document.hidden){rafOn=false;lastFrame=t;return}
- if(t-lastPaint<32){requestAnimationFrame(draw);return}
+ 
  const dt=Math.min(2,(t-lastFrame)/16.67||1);lastFrame=t;lastPaint=t;
  ctx.clearRect(0,0,W,H);
  if(window.__fireworksOn!==false&&t-lastLaunch>2600+Math.random()*900){launch();lastLaunch=t}
