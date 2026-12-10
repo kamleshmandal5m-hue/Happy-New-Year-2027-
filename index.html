@@ -1,49 +1,43 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ff4f9a"><title>नववर्ष 2027 की हार्दिक शुभकामनाएँ 🎉</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ff4f9a"><title>नववर्ष 2027 की शुभकामनाएँ</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,'Noto Sans Devanagari',sans-serif;color:#fff}
-body{min-height:100vh;background:linear-gradient(125deg,#ff3d7f 0%,#ff8b2c 22%,#ffe34d 43%,#35d7c5 65%,#438bff 82%,#a34bff 100%);background-size:300% 300%;animation:bg 12s ease infinite;overflow-x:hidden}
-@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff9 2px,transparent 3px);background-size:48px 48px,83px 83px;opacity:.38}
+body{min-height:100vh;background:linear-gradient(125deg,#ff347f,#ff8b28,#ffe34d,#20d5bd,#368cff,#a342ed);background-size:350% 350%;animation:bg 12s ease infinite;overflow-x:hidden}
+@keyframes bg{50%{background-position:100% 50%}}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px);background-size:38px 38px;opacity:.3}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:22px 13px}
-.panel{width:min(700px,100%);text-align:center;padding:clamp(23px,5vw,45px) clamp(15px,5vw,42px);border:3px solid #fff;border-radius:30px;background:linear-gradient(145deg,#ff3b91e8,#8127d9e8 48%,#087ed9e8);box-shadow:0 18px 55px #4b006b66,inset 0 0 30px #ffffff35}
-.tag{display:inline-block;padding:9px 18px;border-radius:50px;background:#fff45e;color:#a51a75;font-size:14px;font-weight:900;letter-spacing:.5px}
-h1{font-size:clamp(37px,9vw,72px);line-height:1.15;margin:20px 0 0;font-weight:1000;color:#fff;text-shadow:3px 4px 0 #ff7b22,6px 7px 0 #8b24b8}
-.year{font-size:clamp(78px,20vw,145px);font-weight:1000;line-height:1.05;color:#fff45d;-webkit-text-stroke:2px #ff5a36;text-shadow:0 6px 0 #d52c91,0 12px 25px #35005b}
-.glow{font-size:28px;margin:8px 0 17px;letter-spacing:8px;color:#fff45d}
-.greeting{font-size:clamp(17px,3.5vw,21px);line-height:1.9;margin:0 auto;max-width:550px;font-weight:650;text-shadow:0 2px 5px #4a006b66}
-.namebox{margin:24px auto 0;max-width:490px;padding:17px;border-radius:22px;background:linear-gradient(120deg,#ffdc42,#ff7b38);border:2px solid #fff;box-shadow:0 8px 22px #55005d55}
-label{display:block;font-size:16px;font-weight:900;margin-bottom:10px;color:#7c176c}
-input{width:100%;padding:15px 17px;border-radius:14px;border:2px solid #fff;background:#fff;color:#55116f;font:700 17px system-ui,'Noto Sans Devanagari',sans-serif;outline:none;text-align:center}
-input::placeholder{color:#a78aa9}.preview{margin:13px 0 0;font-size:21px;font-weight:900;color:#78116e;min-height:32px}
-.countlabel{margin:24px 0 12px;font-size:17px;font-weight:900;text-shadow:0 2px 5px #49005e}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:470px;margin:auto}
-.unit{padding:12px 4px;border:2px solid #fff;border-radius:16px;background:linear-gradient(145deg,#00d9c5,#1684ff);color:#fff;box-shadow:0 6px 15px #33005b55}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:10px}
+.panel{width:min(560px,100%);text-align:center;padding:16px 15px 14px;border:2px solid white;border-radius:25px;background:linear-gradient(145deg,#ff3290ed,#812bd9ed 52%,#087ed9ed);box-shadow:0 12px 35px #43005d66}
+.tag{display:inline-block;padding:6px 13px;border-radius:30px;background:#fff45d;color:#9c176d;font-size:13px;font-weight:950}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.13;margin:10px 0 0;font-weight:1000;text-shadow:2px 3px 0 #ff7b22,4px 5px 0 #8124b8}
+.year{font-size:clamp(64px,16vw,95px);font-weight:1000;line-height:1.02;color:#fff45d;-webkit-text-stroke:1px #ff5936;text-shadow:0 4px 0 #d52c91}
+.spark{font-size:20px;line-height:1;margin:3px 0 8px;color:#fff45d}
+.greeting{font-size:15px;line-height:1.55;margin:0 auto 12px;max-width:470px;font-weight:650}
+.namebox{margin:0 auto 12px;max-width:430px;padding:11px;border-radius:17px;background:linear-gradient(120deg,#ffdc42,#ff7b38);border:2px solid #fff}
+label{display:block;font-size:15px;font-weight:900;margin-bottom:7px;color:#79136b}
+input{width:100%;padding:11px;border-radius:12px;border:2px solid white;background:#fff;color:#55116f;font:700 17px system-ui,'Noto Sans Devanagari',sans-serif;outline:none;text-align:center}
+.preview{margin:8px 0 0;font-size:18px;font-weight:950;color:#78116e;min-height:27px}
+.countlabel{margin:8px 0;font-size:14px;font-weight:900}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:400px;margin:auto}
+.unit{padding:7px 3px;border:1.5px solid white;border-radius:12px;background:linear-gradient(145deg,#00d9c5,#1684ff);box-shadow:0 4px 10px #33005b55}
 .unit:nth-child(2){background:linear-gradient(145deg,#ffdf45,#ff8a27);color:#67116d}.unit:nth-child(3){background:linear-gradient(145deg,#ff67b4,#a52dce)}.unit:nth-child(4){background:linear-gradient(145deg,#8d65ff,#e14cae)}
-.num{font-size:clamp(24px,6vw,36px);font-weight:1000;font-variant-numeric:tabular-nums}.unit small{display:block;font-size:12px;font-weight:900}
-.buttons{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-button{border:2px solid #fff;border-radius:50px;padding:15px 21px;font:900 16px system-ui,'Noto Sans Devanagari',sans-serif;cursor:pointer;box-shadow:0 7px 18px #21003855;transition:.2s}
-button:active{transform:scale(.97)}.share{background:linear-gradient(90deg,#fff45d,#ffad35);color:#74115e}.party{background:linear-gradient(90deg,#4affc5,#48b9ff);color:#073d72}
-.foot{font-size:14px;font-weight:800;margin-top:22px;color:#fff7d4}
-@media(max-width:390px){.count{gap:5px}.unit{padding:10px 2px}.unit small{font-size:10px}.buttons button{width:100%}.panel{border-radius:23px}}
+.num{font-size:clamp(21px,5vw,29px);font-weight:1000;font-variant-numeric:tabular-nums}.unit small{display:block;font-size:10px;font-weight:900}
+.buttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+button{border:2px solid white;border-radius:40px;padding:11px 15px;font:900 14px system-ui,'Noto Sans Devanagari',sans-serif;cursor:pointer;box-shadow:0 5px 12px #21003855}
+.share{background:linear-gradient(90deg,#fff45d,#ffad35);color:#74115e}.party{background:linear-gradient(90deg,#4affc5,#48b9ff);color:#073d72}
+.foot{font-size:12px;font-weight:800;margin-top:10px;color:#fff7d4}
+@media(max-height:740px){.panel{padding:11px 13px}.greeting{margin-bottom:8px}.namebox{padding:8px;margin-bottom:8px}.countlabel{margin:6px 0}.buttons{margin-top:9px}.foot{margin-top:6px}}
 </style></head>
 <body><canvas id="fx"></canvas><main><section class="panel">
-<div class="tag">🌈 नए साल का जश्न 🌈</div>
-<h1>नववर्ष की शुभकामनाएँ</h1><div class="year">2027</div><div class="glow">✦ 🎆 ✦ 🎇 ✦</div>
-<p class="greeting">नया साल आपके जीवन में ढेर सारी खुशियाँ, प्यार, अच्छी सेहत और सफलता लेकर आए। आपके सभी सपने पूरे हों और हर दिन मुस्कान से भरा रहे! 💖</p>
-<div class="namebox"><label for="person">किसके लिए शुभकामनाएँ भेजनी हैं? उनका नाम लिखें 👇</label><input id="person" maxlength="35" placeholder="यहाँ नाम लिखें..." autocomplete="off"><div class="preview" id="preview">आपके लिए ढेर सारी शुभकामनाएँ! 💝</div></div>
+<div class="tag">🌈 नए साल का जश्न 🌈</div><h1>नववर्ष की शुभकामनाएँ</h1><div class="year">2027</div><div class="spark">🎆 ✨ 🎇 ✨ 🎆</div>
+<p class="greeting">नया साल आपके जीवन में खुशियाँ, प्यार और सफलता लेकर आए। हर दिन मुस्कान से भरा रहे! 💖</p>
+<div class="namebox"><label for="person">अपना नाम लिखें — शुभकामना आपकी तरफ़ से जाएगी 👇</label><input id="person" maxlength="35" placeholder="जैसे: Kamlesh" autocomplete="off"><div class="preview" id="preview">आपकी तरफ़ से Advance Happy New Year 2027 🎉</div></div>
 <div class="countlabel" id="countlabel">नया साल आने में बाकी समय</div>
 <div class="count"><div class="unit"><div class="num" id="d">00</div><small>दिन</small></div><div class="unit"><div class="num" id="h">00</div><small>घंटे</small></div><div class="unit"><div class="num" id="m">00</div><small>मिनट</small></div><div class="unit"><div class="num" id="s">00</div><small>सेकंड</small></div></div>
-<div class="buttons"><button class="share" id="share">📲 नाम के साथ व्हाट्सऐप पर भेजें</button><button class="party" id="party">🎉 आतिशबाजी करें</button></div>
-<div class="foot">🌟 खुशियाँ बाँटें और मुस्कान फैलाएँ 🌟<br>❤️ आपके लिए प्यार से बनाया गया ❤️</div>
+<div class="buttons"><button class="share" id="share">📲 WhatsApp पर भेजें</button><button class="party" id="party">🎉 आतिशबाजी</button></div><div class="foot">❤️ खुशियाँ बाँटें, मुस्कान फैलाएँ ❤️</div>
 </section></main>
 <script>
-(()=>{const name=document.getElementById('person'),preview=document.getElementById('preview');name.addEventListener('input',()=>{const n=name.value.trim();preview.textContent=n?'🎊 '+n+' जी, आपको नववर्ष की हार्दिक शुभकामनाएँ! 🎊':'आपके लिए ढेर सारी शुभकामनाएँ! 💝'});
+(()=>{const name=document.getElementById('person'),preview=document.getElementById('preview');name.addEventListener('input',()=>{const n=name.value.trim();preview.textContent=n?n+' की तरफ़ से Advance Happy New Year 2027 🎉':'आपकी तरफ़ से Advance Happy New Year 2027 🎉'});
 const target=new Date(2027,0,1).getTime();function tick(){let x=Math.max(0,target-Date.now());['d','h','m','s'].forEach((id,i)=>{let v=[Math.floor(x/86400000),Math.floor(x/3600000)%24,Math.floor(x/60000)%60,Math.floor(x/1000)%60][i];document.getElementById(id).textContent=String(v).padStart(2,'0')});if(!x)document.getElementById('countlabel').textContent='🎉 नया साल आ गया!'}tick();setInterval(tick,1000);
-document.getElementById('share').onclick=()=>{let n=name.value.trim();if(!n){name.focus();name.placeholder='पहले नाम लिखें 😊';return}let msg='🎉 नववर्ष 2027 की हार्दिक शुभकामनाएँ 🎉\n\nप्रिय '+n+' जी! ❤️\nआपको और आपके परिवार को नए साल की बहुत-बहुत बधाई। आपका जीवन खुशियों, प्यार, अच्छी सेहत और सफलता से भरा रहे! ✨🥳\n\nअपनी शुभकामनाएँ यहाँ देखें: '+location.href;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')};
-const c=document.getElementById('fx'),ctx=c.getContext('2d');let W,H,parts=[];function size(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',size);size();function burst(x=Math.random()*W,y=Math.random()*H*.55){let color=['#fff45d','#ff65c3','#71f6ff','#ffffff','#9cff80'][Math.floor(Math.random()*5)];for(let i=0;i<55;i++){let a=i*Math.PI*2/55,v=1+Math.random()*3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:65,color})}}let last=0;function draw(t){ctx.clearRect(0,0,W,H);if(t-last>900){burst();last=t}parts=parts.filter(p=>p.life-->0);for(let p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;ctx.globalAlpha=p.life/65;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}requestAnimationFrame(draw);document.getElementById('party').onclick=()=>{for(let i=0;i<5;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.5)),i*150)}})();
+document.getElementById('share').onclick=()=>{let n=name.value.trim();if(!n){name.focus();name.placeholder='पहले अपना नाम लिखें 😊';return}let msg='🎉 '+n+' की तरफ़ से Advance Happy New Year 2027! 🎉\n\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ। आपका साल खुशियों, प्यार और सफलता से भरा रहे! ❤️✨\n\n'+location.href;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')};
+const c=document.getElementById('fx'),ctx=c.getContext('2d');let W,H,parts=[];function size(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',size);size();function burst(x=Math.random()*W,y=Math.random()*H*.5){let color=['#fff45d','#ff65c3','#71f6ff','#fff','#9cff80'][Math.floor(Math.random()*5)];for(let i=0;i<35;i++){let a=i*Math.PI*2/35,v=1+Math.random()*2.5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:48,color})}}let last=0;function draw(t){ctx.clearRect(0,0,W,H);if(t-last>1100){burst();last=t}parts=parts.filter(p=>p.life-->0);for(let p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.02;ctx.globalAlpha=p.life/48;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}requestAnimationFrame(draw);document.getElementById('party').onclick=()=>{for(let i=0;i<4;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.4)),i*130)}})();
 </script></body></html>
