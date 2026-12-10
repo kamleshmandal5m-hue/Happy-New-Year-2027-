@@ -1,0 +1,35 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06152c"><title>Happy New Year Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#020713,#09244b 55%,#030914);color:#fff;font-family:system-ui,'Noto Sans Devanagari',sans-serif;min-height:100vh;padding:18px}
+main{max-width:760px;margin:auto}.head{text-align:center;padding:18px 10px}.head h1{margin:0;color:#ffe078}.muted{color:#b8c9e5;font-size:13px}.panel{background:#0c1b33;border:1px solid #34547d;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 28px #0006}
+input,textarea{width:100%;border-radius:10px;border:1px solid #56749c;background:#071326;color:#fff;padding:12px;margin:6px 0 12px;font:inherit}label{font-size:14px;color:#d8e8ff;font-weight:700}
+button{border:0;border-radius:12px;background:linear-gradient(90deg,#0878db,#13a86a);color:#fff;font-weight:800;padding:12px 16px;font-size:15px;cursor:pointer;width:100%;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#102746;border-radius:12px;padding:14px}.metric b{font-size:28px;color:#ffe078;display:block}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.hidden{display:none}.danger{background:#8e2434}.small{font-size:12px;color:#a9bdd9;line-height:1.5}
+@media(max-width:480px){body{padding:10px}.panel{padding:12px}.grid{gap:7px}.metric{padding:10px}.metric b{font-size:23px}}
+</style></head><body><main>
+<header class="head"><h1>👑 Happy New Year Admin</h1><div class="muted">आपकी वेबसाइट का कंट्रोल पैनल</div></header>
+<section class="panel" id="loginPanel"><h2>🔐 Admin Login</h2><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="अपना admin email"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड"><button id="login">Login करें</button><p class="small" id="loginMsg">केवल अधिकृत admin ही लॉगिन कर सकता है। पहले Supabase Auth में admin account बनाकर अनुमति जोड़नी होगी।</p></section>
+<section id="dashboard" class="hidden">
+<div class="panel row"><div><b id="welcome">Admin Dashboard</b><div class="muted">Live website activity</div></div><button id="logout" class="danger" style="width:auto">Logout</button></div>
+<div class="grid">
+<div class="metric">कुल विज़िटर<b id="visits">0</b><span class="muted">Page visits</span></div>
+<div class="metric">कुल शेयर क्लिक<b id="shares">0</b><span class="muted">WhatsApp share button</span></div>
+<div class="metric">फोटो अपलोड<b id="photos">0</b><span class="muted">Successful uploads</span></div>
+<div class="metric">आज के विज़िटर<b id="today">0</b><span class="muted">आज की visits</span></div>
+</div>
+<div class="panel"><div class="row"><h2>📊 हाल की गतिविधि</h2><button id="refresh" style="width:auto">Refresh</button></div><div id="recent" class="small">डेटा लोड हो रहा है…</div></div>
+<div class="panel"><h2>⚙️ वेबसाइट कंट्रोल</h2><label>मुख्य शुभकामना टेक्स्ट</label><input id="greeting"><label>शायरी</label><textarea id="shayari" rows="3"></textarea><label>नीचे का संदेश / वेबसाइट शीर्षक</label><input id="title"><label class="row"><span>आतिशबाजी चालू रखें</span><input id="fireworks" type="checkbox" style="width:22px;height:22px"></label><button id="save">बदलाव सेव करें</button><div class="small" id="saveMsg"></div></div>
+</section>
+</main><script>
+const URL='https://iluixipxjjvknoahcodf.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsdWl4aXB4amp2a25vYWhjb2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjU4NzcsImV4cCI6MjExMTQwMTg3N30.U1dJaIDy0E_qcDaQiGJrSARk5im3ZQYGvFR4ORAXl30';
+let token=null;
+const $=id=>document.getElementById(id);
+async function api(path,opts={}){const r=await fetch(URL+path,{...opts,headers:{apikey:KEY,Authorization:'Bearer '+(token||KEY),'Content-Type':'application/json',...(opts.headers||{})}});const t=await r.text();let data;try{data=JSON.parse(t)}catch{data=t}if(!r.ok)throw new Error(data?.message||data?.msg||t||'Request failed');return data}
+async function load(){const rows=await api('/rest/v1/site_events?select=event_type,created_at,page_path&order=created_at.desc&limit=1000');const now=new Date();$('visits').textContent=rows.filter(x=>x.event_type==='visit').length;$('shares').textContent=rows.filter(x=>x.event_type==='share_click').length;$('photos').textContent=rows.filter(x=>x.event_type==='photo_upload').length;$('today').textContent=rows.filter(x=>x.event_type==='visit'&&new Date(x.created_at).toDateString()===now.toDateString()).length;$('recent').innerHTML=rows.slice(0,20).map(x=>'<div style="padding:7px 0;border-bottom:1px solid #29415f">'+new Date(x.created_at).toLocaleString('hi-IN')+' — '+({visit:'वेबसाइट विज़िट',share_click:'शेयर बटन क्लिक',photo_upload:'फोटो अपलोड'}[x.event_type]||x.event_type)+'</div>').join('')||'अभी कोई गतिविधि नहीं।';}
+async function settings(){const rows=await api('/rest/v1/site_settings?id=eq.1&select=*');const s=rows[0];if(!s)return;$('greeting').value=s.greeting_text;$('shayari').value=s.shayari;$('title').value=s.site_title;$('fireworks').checked=s.fireworks_enabled}
+function show(){ $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('welcome').textContent='आपका Admin Dashboard';}
+$('login').onclick=async()=>{try{$('loginMsg').textContent='लॉगिन हो रहा है…';const r=await fetch(URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});const d=await r.json();if(!r.ok)throw new Error(d.msg||d.message||'Login असफल');token=d.access_token;try{await load();await settings()}catch(e){token=null;throw new Error('यह अकाउंट Admin सूची में अधिकृत नहीं है। Supabase में इस user को site_admins में जोड़ना होगा।')}show()}catch(e){$('loginMsg').textContent=e.message}};
+$('refresh').onclick=()=>load().catch(e=>alert(e.message));
+$('save').onclick=async()=>{try{await api('/rest/v1/site_settings?id=eq.1',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({greeting_text:$('greeting').value,shayari:$('shayari').value,site_title:$('title').value,fireworks_enabled:$('fireworks').checked,updated_at:new Date().toISOString()})});$('saveMsg').textContent='सेटिंग सेव हो गई।';}catch(e){$('saveMsg').textContent=e.message}};
+$('logout').onclick=()=>{token=null;$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden')};
+</script></body></html>
