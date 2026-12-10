@@ -144,8 +144,8 @@ filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
 
 
 /* Milky Way galaxy backdrop with glowing nebula clouds */
-#galaxy-sky{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 48% 48%,#101d48 0%,#07152d 43%,#020714 78%,#000 100%)}
-#galaxy-sky:before{content:"";position:absolute;width:155vw;height:48vh;left:-28vw;top:24vh;transform:rotate(-24deg);background:linear-gradient(90deg,transparent 0%,#293c7a22 15%,#91a8ff55 35%,#d5d8ff88 49%,#8c76c966 62%,#453b9a33 78%,transparent 100%);filter:blur(27px);border-radius:50%}
+#galaxy-sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 48% 48%,#243b83 0%,#102858 38%,#06152e 70%,#01030c 100%)}
+#galaxy-sky:before{content:"";position:absolute;width:165vw;height:64vh;left:-30vw;top:18vh;transform:rotate(-24deg);background:linear-gradient(90deg,transparent 0%,#293c7a55 12%,#91a8ff99 34%,#e5e7ffdd 49%,#9e8bff99 63%,#5347b866 82%,transparent 100%);filter:blur(30px);border-radius:50%}
 #galaxy-sky:after{content:"";position:absolute;inset:-10%;background:radial-gradient(ellipse at 18% 28%,#a12dba38 0%,transparent 24%),radial-gradient(ellipse at 82% 38%,#236bd34a 0%,transparent 25%),radial-gradient(ellipse at 68% 78%,#7c2cae33 0%,transparent 22%),radial-gradient(ellipse at 34% 72%,#1685b52b 0%,transparent 24%),radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#b9d9ff 1px,transparent 1.8px),radial-gradient(#f5cfff 1px,transparent 2px);background-size:auto,auto,auto,auto,47px 47px,83px 83px,127px 127px;background-position:center,center,center,center,3px 8px,24px 37px,60px 19px;opacity:.9}
 /* A little balloon trip: monkey holds the rope, left then right, repeating */
 .balloon-trip{position:fixed;z-index:4;bottom:-145px;width:66px;height:132px;pointer-events:none;text-align:center;filter:drop-shadow(0 0 9px #ffe18a);opacity:0;will-change:transform,bottom,left,right;}
@@ -162,7 +162,7 @@ filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
 canvas#fx{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:2147483647!important;pointer-events:none!important;mix-blend-mode:normal!important;filter:saturate(1.65) contrast(1.12)!important;isolation:isolate!important}
 #fireworksLayer{display:none!important}
 </style></head>
-<body><div id="galaxy-sky" aria-hidden="true"></div><div class="balloon-trip left-trip" aria-hidden="true"><span class="balloon-icon">🎈</span><span class="balloon-rope"></span><span class="monkey-icon">🐒</span></div><div class="balloon-trip right-trip" aria-hidden="true"><span class="balloon-icon">🎈</span><span class="balloon-rope"></span><span class="monkey-icon">🐒</span></div><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
+<body><div id="galaxy-sky" aria-hidden="true"></div><div id="galaxy-pops" aria-hidden="true"><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i></div><div class="balloon-trip left-trip" aria-hidden="true"><span class="balloon-icon">🎈</span><span class="balloon-rope"></span><span class="monkey-icon">🐒</span></div><div class="balloon-trip right-trip" aria-hidden="true"><span class="balloon-icon">🎈</span><span class="balloon-rope"></span><span class="monkey-icon">🐒</span></div><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
 <main><section class="poster">
 <div class="crown">👑</div><div class="top-ribbon" id="senderBanner">❤️ <span id="senderName">आपकी तरफ़ से</span> ❤️</div>
 <h1>Happy New Year</h1><div class="year">2027</div><div class="sub-ribbon">नए साल की ढेर सारी शुभकामनाएँ 💗</div>
