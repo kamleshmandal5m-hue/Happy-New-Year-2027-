@@ -248,6 +248,53 @@ h1{color:#fff;text-shadow:0 0 9px #fff,0 0 22px #a9c8ff}
 .reward-value{font-size:clamp(19px,5.3vw,25px);font-weight:1000;color:#ffe52e;text-shadow:0 0 8px #ffb000,0 0 14px #ff7b00}
 .reward-note{display:none!important}
 
+
+/* Design 2 exact poster-inspired look: heart headline, fireworks sky, roses and bright buttons */
+body{background:radial-gradient(ellipse at 50% 26%,#092e78 0%,#06194c 48%,#02091d 100%)!important}
+body:before{background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#8edfff 1px,transparent 2px),radial-gradient(#ffd86b 1px,transparent 2px)!important;background-size:27px 27px,43px 43px,71px 71px!important;opacity:.58!important}
+.poster{width:min(500px,100%);min-height:0;padding:8px 10px 14px;border:3px solid #f8fbff;border-radius:0;background:linear-gradient(180deg,rgba(2,13,48,.35) 0%,rgba(4,23,71,.3) 62%,rgba(7,49,17,.72) 78%,rgba(4,48,12,.9) 100%);box-shadow:0 0 18px #6adfff88,inset 0 0 35px #f4a8ff22;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 22%,#1445a477,transparent 48%),linear-gradient(180deg,transparent 0 72%,#2b8c1b66 81%,#06370cbb 100%)}
+.crown{display:none}
+.top-ribbon{display:none}
+h1{font-family:"Brush Script MT", "Segoe Script", cursive;font-style:italic;font-size:clamp(44px,12vw,68px);line-height:.9;margin:16px 0 -2px;color:#f7fbff;text-shadow:0 2px 2px #17234d,0 0 12px #9bcfff,0 0 22px #fff;position:relative;z-index:1}
+.year{font-family:Georgia,serif;font-size:clamp(94px,24vw,136px);line-height:.86;letter-spacing:1px;color:#ff38e8;-webkit-text-stroke:2px #ffd9ff;text-shadow:0 3px #7a168f,0 7px #3c075b,0 0 12px #ff42f4,0 0 28px #ff20e7;position:relative;z-index:1}
+.sub-ribbon{margin:9px auto 8px;background:linear-gradient(90deg,#9c075b,#4d0b8c,#9c075b);border:2px solid #ffce66;box-shadow:0 0 18px #ff47d7}
+.photo-zone{width:178px;height:178px;margin:10px auto 8px}
+.photo-zone:before{background:conic-gradient(#fff,#ffb4ff,#d900ff,#fff,#ffcf49,#fff);box-shadow:0 0 14px #ff35ec,0 0 30px #d000ff}
+.photo-frame{width:160px;height:160px;border:5px solid #fff;background:#f5f5ff;color:#090c26;text-shadow:none;box-shadow:inset 0 0 15px #a9baff}
+.photo-hint{color:#080d28;text-shadow:none;font-size:clamp(17px,5vw,25px);font-weight:1000;line-height:1.08}
+.photo-zone:after{content:"🌹 🌹";position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:28px;white-space:nowrap;filter:drop-shadow(0 0 7px #ff345e)}
+.photo-actions{margin:9px auto 8px}
+.pick{width:min(92%,420px);padding:13px 12px;border-radius:40px;background:linear-gradient(180deg,#ff20d4,#b600a9);border:3px solid #ffd8ff;box-shadow:0 0 14px #ff21df,0 0 27px #ff21df77;font-size:clamp(17px,4.5vw,22px)}
+.clear{background:#fff;color:#8b006b}
+.share{width:min(96%,440px);padding:13px 12px;border-radius:42px;background:linear-gradient(180deg,#1685ff,#0038d8);border:3px solid #ffe36a;box-shadow:0 0 14px #28a4ff,0 0 26px #1477ff88;text-shadow:0 2px 3px #001b67;font-size:clamp(17px,4.5vw,22px)}
+.share:after{content:"  💰";font-size:1.15em}
+.namebox{border:2px solid #ff76e8;background:linear-gradient(90deg,#fff,#f5eaff);box-shadow:0 0 15px #e82bff}
+input[type=text]{border-color:#db37d8}
+.count,.invite{display:none!important}
+.party{background:linear-gradient(90deg,#f5d75a,#ff9c19);border:2px solid #fff;font-size:13px}
+.reward-stats{margin:12px auto 4px;border-color:#ffd45c;background:linear-gradient(90deg,#12002d,#30005a,#12002d);box-shadow:0 0 15px #ff3bdc,0 0 20px #ffb62e66}
+.reward-card{background:linear-gradient(145deg,#10002c,#270044);border-color:#ff65e9}
+.reward-value{color:#ffe62c}
+.footer{display:none}
+.roses{display:none}
+.greeting{color:#fff;text-shadow:0 1px 4px #00143c}
+@media(max-width:600px){
+ main{padding:0 3px}
+ .poster{width:100%;padding:7px 7px 10px;border-radius:0}
+ h1{font-size:clamp(46px,13vw,64px);margin:12px 0 0}
+ .year{font-size:clamp(100px,26vw,126px)}
+ .sub-ribbon{font-size:14px;padding:5px 10px;margin:8px auto}
+ .photo-zone{width:160px;height:160px;margin:10px auto 8px}
+ .photo-frame{width:145px;height:145px}
+ .photo-hint{font-size:20px}
+ .photo-actions{margin:9px auto 7px}
+ .pick{font-size:18px;padding:11px 8px}
+ .share{font-size:18px;padding:12px 8px}
+ .namebox{margin:8px auto;padding:6px}
+ .party{margin:7px auto 0}
+}
+
 </style></head>
 <body><div id="galaxy-sky" aria-hidden="true"><i class="meteor" style="--top:18%;--speed:5.8s;--delay:-2s"></i><i class="meteor" style="--top:42%;--speed:7.2s;--delay:-5s"></i><i class="meteor" style="--top:69%;--speed:6.4s;--delay:-1s"></i></div><div id="galaxy-pops" aria-hidden="true"><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i></div><div class="balloon-trip left-trip" aria-hidden="true"><svg class="balloon-art" viewBox="0 0 90 112"><defs><radialGradient id="bal" cx="32%" cy="24%"><stop stop-color="#fff9e9"/><stop offset=".22" stop-color="#ffb9e7"/><stop offset=".65" stop-color="#e62b9a"/><stop offset="1" stop-color="#8b145e"/></radialGradient><linearGradient id="shine" x2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M45 4C18 4 5 23 9 49c3 22 21 39 36 48 15-9 33-26 36-48C85 23 72 4 45 4Z" fill="url(#bal)" stroke="#ffe5f6" stroke-width="1.5"/><path d="M27 13C14 22 13 39 19 53" fill="none" stroke="url(#shine)" stroke-width="6" stroke-linecap="round"/><path d="M40 96l5 7 5-7" fill="#d92c8e"/><ellipse cx="45" cy="48" rx="25" ry="32" fill="#fff" opacity=".08"/></svg><span class="balloon-cord"></span><svg class="monkey-art" viewBox="0 0 100 100"><defs><radialGradient id="fur" cx="35%" cy="25%"><stop stop-color="#bd8752"/><stop offset=".6" stop-color="#75401f"/><stop offset="1" stop-color="#3d2015"/></radialGradient><radialGradient id="face" cx="42%" cy="32%"><stop stop-color="#f5d4a0"/><stop offset=".75" stop-color="#c58a59"/><stop offset="1" stop-color="#87502f"/></radialGradient></defs><path d="M43 53Q19 61 24 86q5 11 18 4l10-17" fill="none" stroke="#75401f" stroke-width="9" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="22" ry="26" fill="url(#fur)"/><ellipse cx="49" cy="70" rx="12" ry="18" fill="#a66b3e"/><path d="M35 55Q20 40 18 23Q15 12 23 9Q31 7 34 21L43 43" fill="none" stroke="#75401f" stroke-width="8" stroke-linecap="round"/><path d="M34 22Q42 15 47 22" fill="none" stroke="#c18a53" stroke-width="5" stroke-linecap="round"/><path d="M58 54Q75 46 75 27" fill="none" stroke="#75401f" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="33" r="24" fill="url(#fur)"/><circle cx="26" cy="34" r="10" fill="#75401f"/><circle cx="74" cy="34" r="10" fill="#75401f"/><circle cx="26" cy="34" r="5.5" fill="#e9b77e"/><circle cx="74" cy="34" r="5.5" fill="#e9b77e"/><ellipse cx="50" cy="39" rx="17" ry="18" fill="url(#face)"/><ellipse cx="43" cy="33" rx="3.2" ry="4" fill="#21140e"/><ellipse cx="57" cy="33" rx="3.2" ry="4" fill="#21140e"/><circle cx="44" cy="32" r="1" fill="#fff"/><circle cx="58" cy="32" r="1" fill="#fff"/><ellipse cx="50" cy="45" rx="8" ry="5.5" fill="#59301f"/><ellipse cx="50" cy="43" rx="3" ry="2" fill="#17100c"/><path d="M44 50q6 5 12 0" fill="none" stroke="#5c3020" stroke-width="1.5" stroke-linecap="round"/><path d="M40 23q-5-6-10-4M60 23q5-6 10-4" fill="none" stroke="#d3a16c" stroke-width="2" stroke-linecap="round"/><path d="M64 55q7-2 8-10" fill="none" stroke="#d6a16c" stroke-width="5" stroke-linecap="round"/><path d="M72 47l-3-4m3 4 4-3" stroke="#d6a16c" stroke-width="3" stroke-linecap="round"/></svg></div><div class="balloon-trip right-trip" aria-hidden="true"><svg class="balloon-art" viewBox="0 0 90 112"><defs><radialGradient id="bal2" cx="32%" cy="24%"><stop stop-color="#fff9e9"/><stop offset=".22" stop-color="#baf6ff"/><stop offset=".65" stop-color="#237fe8"/><stop offset="1" stop-color="#123a9b"/></radialGradient></defs><path d="M45 4C18 4 5 23 9 49c3 22 21 39 36 48 15-9 33-26 36-48C85 23 72 4 45 4Z" fill="url(#bal2)" stroke="#e5faff" stroke-width="1.5"/><path d="M27 13C14 22 13 39 19 53" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6" stroke-linecap="round"/><path d="M40 96l5 7 5-7" fill="#237fe8"/></svg><span class="balloon-cord"></span><svg class="monkey-art" viewBox="0 0 100 100"><use href="#monkeyTemplate"/></svg></div><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
 <main><section class="poster">
