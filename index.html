@@ -644,12 +644,15 @@ main{position:relative;z-index:2!important}
 (()=>{const SUPABASE_URL='https://iluixipxjjvknoahcodf.supabase.co';const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsdWl4aXB4amp2a25vYWhjb2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjU4NzcsImV4cCI6MjExMTQwMTg3N30.U1dJaIDy0E_qcDaQiGJrSARk5im3ZQYGvFR4ORAXl30';const BUCKET='newyear-photos';
 const params=new URLSearchParams(location.search),sender=params.get('from');let sharedPhoto=params.get('photo');const sbHeaders={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};
 async function trackEvent(event_type){try{await fetch(SUPABASE_URL+'/rest/v1/site_events',{method:'POST',headers:{...sbHeaders,Prefer:'return=minimal'},body:JSON.stringify({event_type,page_path:location.pathname,referrer:document.referrer||null})})}catch(e){}}
-async function loadPublicSettings(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SUPABASE_ANON_KEY}});if(!r.ok)return;const rows=await r.json(),s=rows[0];if(!s)return;document.querySelector('.top-ribbon').innerHTML='❤️ <span id="senderName">'+(document.getElementById('senderName').textContent)+'</span> ❤️';document.querySelector('.sub-ribbon').textContent=s.greeting_text;document.querySelector('.preview').textContent=s.shayari;document.querySelector('.greeting').textContent=s.site_title;window.__fireworksOn=true;}catch(e){}}
+async function loadPublicSettings(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SUPABASE_ANON_KEY}});if(!r.ok)return;const rows=await r.json(),s=rows[0];if(!s)return;/* Keep the sender label intact while admin greeting settings load. */document.querySelector('.sub-ribbon').textContent=s.greeting_text;document.querySelector('.preview').textContent=s.shayari;document.querySelector('.greeting').textContent=s.site_title;window.__fireworksOn=true;}catch(e){}}
 trackEvent('visit');loadPublicSettings();
 /* Repeated independent mini fireworks in all corners of the galaxy */
 (()=>{const colors=['#ff4d7d','#53e7ff','#ffe66d','#bd82ff','#7dffb4','#ff9b45'];function pop(){const el=document.createElement('i');el.className='sky-mini-burst';el.style.setProperty('--x',(5+Math.random()*90)+'vw');el.style.setProperty('--y',(7+Math.random()*78)+'vh');el.style.setProperty('--burst',colors[(Math.random()*colors.length)|0]);document.body.appendChild(el);setTimeout(()=>el.remove(),1900)}setTimeout(()=>{pop();setInterval(pop,720)},300)})();
 const name=document.getElementById('person'),preview=document.getElementById('preview');
-if(sender)document.getElementById('senderName').textContent=sender+' की तरफ़ से';
+/* Read the sender from the shared URL and show it prominently on every recipient device. */
+const senderLabel=document.getElementById('senderName');
+const sharedSender=(sender||'').trim();
+senderLabel.textContent=sharedSender ? sharedSender+' की तरफ़ से' : 'आपकी तरफ़ से';
 if(sharedPhoto){const im=document.getElementById('chosenPhoto');im.src=sharedPhoto;im.style.display='block';document.getElementById('photoHint').style.display='none'}
 name.addEventListener('input',()=>{preview.textContent='✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️'});
 const photoInput=document.getElementById('photoInput'),chosenPhoto=document.getElementById('chosenPhoto'),photoHint=document.getElementById('photoHint'),clearPhoto=document.getElementById('clearPhoto');let selectedPhoto=null;
@@ -675,7 +678,8 @@ document.getElementById('share').onclick=async()=>{
  trackEvent('share_click');const n=name.value.trim();if(!n){name.focus();alert('पहले अपना नाम लिखें, फिर अपने नाम से शुभकामना भेजें।');return}
  if(photoBusy){alert('फोटो सेव हो रही है, बस एक पल रुकें।');return}
  const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('from',n);if(sharedPhoto)u.searchParams.set('photo',sharedPhoto);
- const pageUrl=u.toString();const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।';
+ const pageUrl=u.toString();
+ const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।';
  const shareData={title:'Happy New Year 2027',text:msg,url:pageUrl};
  const btn=document.getElementById('share');btn.disabled=true;btn.textContent='शेयर खुल रहा है…';
  try{
