@@ -213,13 +213,20 @@ function frame(now){
   ctx.globalAlpha=1;ctx.shadowBlur=16;ctx.shadowColor=r.color;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,3.1,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
   if(r.y<=r.target){burst(r.x,r.y,palettes[(kind++)%10],(kind-1)%10);rockets.splice(i,1)}
  }
+ const glowGroups=Object.create(null),coreGroups=Object.create(null);
  for(let i=particles.length-1;i>=0;i--){
   const p=particles[i];p.px=p.x;p.py=p.y;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.life--;
   if(p.life<=0){particles.splice(i,1);continue}
   let alpha=Math.min(1,p.life/18);if(p.twinkle&&Math.sin(now*.035+p.seed)>0.55)alpha*=.28;
-  ctx.globalAlpha=alpha;ctx.strokeStyle=p.color;ctx.lineWidth=p.size*1.35;ctx.lineCap='round';ctx.shadowBlur=11;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.size*.45,0,Math.PI*2);ctx.fill();
+  const bucket=Math.max(0,Math.min(4,Math.round(alpha*4))),key=p.color+'|'+bucket;
+  let g=glowGroups[key];if(!g)g=glowGroups[key]={color:p.color,alpha:bucket/4,path:new Path2D(),width:0};
+  g.path.moveTo(p.px,p.py);g.path.lineTo(p.x,p.y);g.width=Math.max(g.width,p.size*1.35);
+  let c=coreGroups[p.color];if(!c)c=coreGroups[p.color]=new Path2D();c.moveTo(p.x+p.size*.45,p.y);c.arc(p.x,p.y,p.size*.45,0,Math.PI*2);
  }
+ ctx.lineCap='round';
+ for(const key in glowGroups){const g=glowGroups[key];ctx.globalAlpha=g.alpha;ctx.strokeStyle=g.color;ctx.lineWidth=g.width;ctx.shadowBlur=9;ctx.shadowColor=g.color;ctx.stroke(g.path)}
+ ctx.shadowBlur=0;
+ for(const color in coreGroups){ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.fill(coreGroups[color])}
  ctx.shadowBlur=0;ctx.globalAlpha=1;
  for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life--;let a=f.life/f.max;let radius=(1-a)*95+12;let g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,radius);g.addColorStop(0,'rgba(255,255,255,'+(a*.8)+')');g.addColorStop(.18,f.color+'88');g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha=a*.8;ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,radius,0,Math.PI*2);ctx.fill();if(f.life<=0)flashes.splice(i,1)}
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
