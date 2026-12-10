@@ -6,23 +6,23 @@ body{min-height:100vh;background:linear-gradient(125deg,#ff347f,#ff8b28,#ffe34d,
 @keyframes bg{50%{background-position:100% 50%}}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px);background-size:38px 38px;opacity:.3}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:10px}
-.panel{width:min(560px,100%);text-align:center;padding:16px 15px 14px;border:2px solid white;border-radius:25px;background:linear-gradient(145deg,#ff3290ed,#812bd9ed 52%,#087ed9ed);box-shadow:0 12px 35px #43005d66}
-.tag{display:inline-block;padding:6px 13px;border-radius:30px;background:#fff45d;color:#9c176d;font-size:13px;font-weight:950}
-h1{font-size:clamp(28px,7vw,48px);line-height:1.13;margin:10px 0 0;font-weight:1000;text-shadow:2px 3px 0 #ff7b22,4px 5px 0 #8124b8}
-.year{font-size:clamp(64px,16vw,95px);font-weight:1000;line-height:1.02;color:#fff45d;-webkit-text-stroke:1px #ff5936;text-shadow:0 4px 0 #d52c91}
-.spark{font-size:20px;line-height:1;margin:3px 0 8px;color:#fff45d}
-.greeting{font-size:15px;line-height:1.55;margin:0 auto 12px;max-width:470px;font-weight:650}
-.namebox{margin:12px auto 12px;max-width:460px;padding:13px;border-radius:20px;background:linear-gradient(120deg,#fff45d,#ff9b2f,#ff4fa3);border:3px solid #fff;box-shadow:0 7px 22px #3a005a66}
-label{display:block;font-size:16px;font-weight:1000;margin-bottom:8px;color:#65106e;text-shadow:0 1px #fff8}
-input{width:100%;padding:13px 11px;border-radius:14px;border:3px solid #fff;background:#fff;color:#7b176f;font:1000 21px Georgia,serif;letter-spacing:.5px;outline:none;text-align:center;box-shadow:inset 0 2px 8px #8a2c7730}
-.preview{margin:9px 0 0;font-size:clamp(18px,5vw,23px);font-weight:1000;font-family:Georgia,serif;color:#74105e;min-height:27px;text-shadow:0 1px #fff8}
-.countlabel{margin:8px 0;font-size:14px;font-weight:900}
+.panel{width:min(490px,100%);text-align:center;padding:11px 12px 10px;border:2px solid white;border-radius:25px;background:linear-gradient(145deg,#ff3290ed,#812bd9ed 52%,#087ed9ed);box-shadow:0 12px 35px #43005d66}
+.tag{display:inline-block;padding:5px 11px;border-radius:30px;background:#fff45d;color:#9c176d;font-size:13px;font-weight:950}
+h1{font-size:clamp(25px,6vw,39px);line-height:1.08;margin:7px 0 0;font-weight:1000;text-shadow:2px 3px 0 #ff7b22,4px 5px 0 #8124b8}
+.year{font-size:clamp(55px,14vw,78px);font-weight:1000;line-height:1;color:#fff45d;-webkit-text-stroke:1px #ff5936;text-shadow:0 4px 0 #d52c91}
+.spark{font-size:17px;line-height:1;margin:2px 0 5px;color:#fff45d}
+.greeting{font-size:14px;line-height:1.4;margin:0 auto 8px;max-width:470px;font-weight:650}
+.namebox{margin:8px auto 8px;max-width:420px;padding:9px;border-radius:20px;background:linear-gradient(120deg,#fff45d,#ff9b2f,#ff4fa3);border:3px solid #fff;box-shadow:0 7px 22px #3a005a66}
+label{display:block;font-size:14px;font-weight:1000;margin-bottom:6px;color:#65106e;text-shadow:0 1px #fff8}
+input{width:100%;padding:10px 10px;border-radius:12px;border:3px solid #fff;background:#fff;color:#7b176f;font:1000 21px Georgia,serif;letter-spacing:.5px;outline:none;text-align:center;box-shadow:inset 0 2px 8px #8a2c7730}
+.preview{margin:9px 0 0;font-size:clamp(16px,4.5vw,20px);font-weight:1000;font-family:Georgia,serif;color:#74105e;min-height:27px;text-shadow:0 1px #fff8}
+.countlabel{margin:6px 0;font-size:13px;font-weight:900}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:400px;margin:auto}
-.unit{padding:7px 3px;border:1.5px solid white;border-radius:12px;background:linear-gradient(145deg,#00d9c5,#1684ff);box-shadow:0 4px 10px #33005b55}
+.unit{padding:5px 3px;border:1.5px solid white;border-radius:12px;background:linear-gradient(145deg,#00d9c5,#1684ff);box-shadow:0 4px 10px #33005b55}
 .unit:nth-child(2){background:linear-gradient(145deg,#ffdf45,#ff8a27);color:#67116d}.unit:nth-child(3){background:linear-gradient(145deg,#ff67b4,#a52dce)}.unit:nth-child(4){background:linear-gradient(145deg,#8d65ff,#e14cae)}
 .num{font-size:clamp(21px,5vw,29px);font-weight:1000;font-variant-numeric:tabular-nums}.unit small{display:block;font-size:10px;font-weight:900}
-.buttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:13px}
-button{border:2px solid white;border-radius:40px;padding:11px 15px;font:900 14px system-ui,'Noto Sans Devanagari',sans-serif;cursor:pointer;box-shadow:0 5px 12px #21003855}
+.invite{margin:9px auto 2px;max-width:420px;padding:8px 10px;border:1.5px dashed #fff;border-radius:13px;background:#4d087b66;color:#fff;font-size:14px;line-height:1.35;font-weight:950;text-shadow:0 1px 3px #390052}.buttons{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:9px}
+button{border:2px solid white;border-radius:40px;padding:9px 13px;font:900 13px system-ui,'Noto Sans Devanagari',sans-serif;cursor:pointer;box-shadow:0 5px 12px #21003855}
 .share{background:linear-gradient(90deg,#fff45d,#ffad35);color:#74115e}.party{background:linear-gradient(90deg,#4affc5,#48b9ff);color:#073d72}
 .foot{font-size:12px;font-weight:800;margin-top:10px;color:#fff7d4}
 @media(max-height:740px){.panel{padding:11px 13px}.greeting{margin-bottom:8px}.namebox{padding:8px;margin-bottom:8px}.countlabel{margin:6px 0}.buttons{margin-top:9px}.foot{margin-top:6px}}
@@ -33,7 +33,7 @@ button{border:2px solid white;border-radius:40px;padding:11px 15px;font:900 14px
 <div class="namebox"><label for="person">अपना नाम लिखें — शुभकामना आपकी तरफ़ से जाएगी 👇</label><input id="person" maxlength="35" placeholder="जैसे: Kamlesh" autocomplete="off"><div class="preview" id="preview">आपकी तरफ़ से Advance Happy New Year 2027 🎉</div></div>
 <div class="countlabel" id="countlabel">नया साल आने में बाकी समय</div>
 <div class="count"><div class="unit"><div class="num" id="d">00</div><small>दिन</small></div><div class="unit"><div class="num" id="h">00</div><small>घंटे</small></div><div class="unit"><div class="num" id="m">00</div><small>मिनट</small></div><div class="unit"><div class="num" id="s">00</div><small>सेकंड</small></div></div>
-<div class="buttons"><button class="share" id="share">📲 WhatsApp पर भेजें</button><button class="party" id="party">🎉 आतिशबाजी</button></div><div class="foot">❤️ खुशियाँ बाँटें, मुस्कान फैलाएँ ❤️</div>
+<div class="invite">💖 नए साल की खुशियाँ सिर्फ़ अपने तक मत रखो! यह शुभकामना 5 दोस्तों को भेजो और उनकी मुस्कान की वजह बनो। 🎁</div><div class="buttons"><button class="share" id="share">📲 5 दोस्तों को WhatsApp पर भेजें</button><button class="party" id="party">🎉 आतिशबाजी</button></div><div class="foot">❤️ खुशियाँ बाँटें, मुस्कान फैलाएँ ❤️</div>
 </section></main>
 <script>
 (()=>{const params=new URLSearchParams(location.search);const sender=params.get('from');const name=document.getElementById('person'),preview=document.getElementById('preview');if(sender){document.getElementById('senderName').textContent=sender;document.getElementById('senderBanner').style.display='block';document.querySelector('label').textContent='अब अपना नाम लिखें और आगे शुभकामनाएँ भेजें 👇';}name.addEventListener('input',()=>{const n=name.value.trim();preview.textContent=n?n+' की तरफ़ से Advance Happy New Year 2027 🎉':'आपकी तरफ़ से Advance Happy New Year 2027 🎉'});
