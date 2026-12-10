@@ -37,6 +37,30 @@ input[type=text]{width:100%;padding:10px;border:2px solid #ff7acb;border-radius:
 .roses{position:absolute;bottom:4px;font-size:clamp(32px,8vw,47px);line-height:1.15;filter:drop-shadow(0 0 7px #ff174f);z-index:-1}.roses.left{left:1px}.roses.right{right:1px}
 .footer{font-size:17px;font-weight:1000;color:#ffe36a;margin:10px auto 0;text-shadow:0 0 9px #ffb12b}
 @media(max-width:390px){.poster{padding:8px 8px 12px}.photo-zone{width:166px;height:166px}.photo-frame{width:150px;height:150px}.year{font-size:78px}.top-ribbon{font-size:18px}}
+
+/* polished poster finish */
+body{background:radial-gradient(ellipse at 50% 48%,#063c91 0%,#031b50 42%,#01091f 100%)}
+body:before{background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#69d9ff 1px,transparent 2px),radial-gradient(#ffd65c 1px,transparent 2px);background-size:31px 31px,47px 47px,83px 83px;background-position:0 0,15px 20px,33px 10px;opacity:.5}
+.poster{width:min(500px,100%);min-height:0;padding:8px 12px 13px;border:3px solid #ffd45e;border-radius:22px;background:linear-gradient(180deg,rgba(1,14,53,.97),rgba(4,25,76,.96) 55%,rgba(1,8,34,.98));box-shadow:0 0 25px #42bfff88,inset 0 0 32px #ffb52c33}
+.poster:before{background:radial-gradient(circle at 8% 24%,#ffb72b44,transparent 24%),radial-gradient(circle at 92% 26%,#e42bff44,transparent 24%),radial-gradient(ellipse at 50% 70%,#0b8aff55,transparent 42%)}
+.crown{font-size:48px;margin-bottom:-2px;filter:drop-shadow(0 0 11px #ffd84e)}
+.top-ribbon{width:92%;padding:8px 8px;border-radius:9px 9px 18px 18px;background:linear-gradient(180deg,#ff4740,#a5001b);border:2px solid #ffe07b;box-shadow:0 5px 0 #600014,0 0 20px #ff5b47;font-size:clamp(19px,5vw,26px);letter-spacing:.4px}
+h1{font-size:clamp(34px,8.5vw,48px);margin:11px 0 -1px;color:#fff2a2;text-shadow:0 2px #d88b00,0 4px #7d3900,0 0 18px #ffcc46}
+.year{font-size:clamp(88px,21vw,118px);line-height:.9;color:#ffe36a;-webkit-text-stroke:1px #fff4b7;text-shadow:0 3px #e88a00,0 7px #7a3500,0 0 24px #ffbd32}
+.sub-ribbon{margin:8px auto 8px;background:linear-gradient(90deg,#c20c74,#5c168d,#c20c74);border-color:#ffcf69;box-shadow:0 0 16px #ff4dc5}
+.photo-zone{width:176px;height:176px;margin:5px auto 7px}
+.photo-frame{width:160px;height:160px;border:5px solid #fff1a0;background:radial-gradient(circle,#2e9c2b,#07561f 80%)}
+.photo-zone:before{background:conic-gradient(#fff5a0,#ffb52b,#fff,#ffcf47,#e94cbb,#fff5a0);box-shadow:0 0 17px #ffdb65,0 0 32px #ffb52b}
+.namebox{width:min(90%,410px);margin:7px auto;padding:8px 10px;border:3px solid #ffca5c;background:linear-gradient(90deg,#fff,#fff0d9);box-shadow:0 0 15px #ffb52b}
+input[type=text]{border-color:#e9a32b;font-size:19px}
+.pick{background:linear-gradient(90deg,#0758c9,#a315ad);border-color:#ffe07b;box-shadow:0 0 13px #39baff}
+.count{gap:6px;margin:8px auto 8px}
+.unit{border-color:#ffcc53;box-shadow:0 0 11px #ff9d24;background:linear-gradient(180deg,#160b16,#030714)}
+.share{background:linear-gradient(180deg,#22e65d,#00852e);border-color:#c3ffc8;box-shadow:0 0 18px #27ff70}
+.footer{color:#ffe17a}
+.roses{filter:drop-shadow(0 0 8px #ff304d)}
+.greeting{color:#fff7d7;text-shadow:0 1px 4px #00143c}
+@media(max-width:390px){.poster{padding:7px 7px 11px}.photo-zone{width:160px;height:160px}.photo-frame{width:146px;height:146px}.year{font-size:78px}}
 </style></head>
 <body><canvas id="fx"></canvas><main><section class="poster">
 <div class="crown">👑</div><div class="top-ribbon" id="senderBanner">❤️ <span id="senderName">आपकी तरफ़ से</span> ❤️</div>
