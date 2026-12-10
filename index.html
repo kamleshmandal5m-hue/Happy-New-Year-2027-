@@ -122,18 +122,32 @@ main{z-index:2}
 .poster{background:linear-gradient(180deg,rgba(1,8,24,.56),rgba(3,13,34,.50) 55%,rgba(0,5,18,.62));}
 
 
-/* CSS fireworks fallback: independent of canvas rendering */
-.firework-bloom{position:fixed!important;z-index:20!important;width:clamp(110px,28vw,190px);height:clamp(110px,28vw,190px);pointer-events:none;left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(.08);opacity:0;border-radius:50%;mix-blend-mode:screen;animation:fireworkBloom 3.2s ease-out infinite}
-.firework-bloom:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--c) 0deg 1.1deg,transparent 1.1deg 8deg);-webkit-mask:radial-gradient(circle,transparent 0 8%,#000 13% 48%,transparent 62%);mask:radial-gradient(circle,transparent 0 8%,#000 13% 48%,transparent 62%);filter:drop-shadow(0 0 5px var(--c))}
-.firework-bloom:after{content:"";position:absolute;inset:38%;border-radius:50%;background:#fff;box-shadow:0 0 12px 7px var(--c),0 0 30px 15px var(--c)}
-@keyframes fireworkBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.06)}12%{opacity:1}58%{opacity:.85;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
+/* Large colourful fireworks: broad burst, bright trails and glowing sparks */
+.firework-bloom{position:fixed!important;z-index:3!important;width:clamp(210px,58vw,330px);height:clamp(210px,58vw,330px);pointer-events:none;left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(.05);opacity:0;border-radius:50%;mix-blend-mode:screen;animation:fireworkBloom 3.8s ease-out infinite}
+.firework-bloom:before{content:"";position:absolute;inset:0;border-radius:50%;background:
+radial-gradient(circle at 50% 50%,#fff 0 1.4%,transparent 3%),
+radial-gradient(circle at 50% 5%,var(--c) 0 1.2%,transparent 2.3%),
+radial-gradient(circle at 75% 12%,#fff4c4 0 1%,transparent 2%),
+radial-gradient(circle at 93% 32%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 93% 68%,#fff 0 1%,transparent 2%),
+radial-gradient(circle at 75% 88%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 50% 95%,#fff4c4 0 1%,transparent 2%),
+radial-gradient(circle at 25% 88%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 7% 68%,#fff 0 1%,transparent 2%),
+radial-gradient(circle at 7% 32%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 25% 12%,#fff4c4 0 1%,transparent 2%),
+repeating-conic-gradient(from 0deg,var(--c) 0deg 1deg,transparent 1deg 5deg);
+-webkit-mask:radial-gradient(circle,transparent 0 7%,#000 13% 49%,transparent 68%);mask:radial-gradient(circle,transparent 0 7%,#000 13% 49%,transparent 68%);
+filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
+.firework-bloom:after{content:"";position:absolute;inset:45%;border-radius:50%;background:#fff;box-shadow:0 0 18px 10px var(--c),0 0 48px 24px var(--c)}
+@keyframes fireworkBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.04)}10%{opacity:1}48%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
 </style></head>
 <body><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
-<div class="firework-bloom" style="--x:20%;--y:27%;--c:#ffcc45;animation-delay:0s"></div>
-<div class="firework-bloom" style="--x:78%;--y:32%;--c:#ff477e;animation-delay:1.05s"></div>
-<div class="firework-bloom" style="--x:48%;--y:17%;--c:#58eaff;animation-delay:2.1s"></div>
-<div class="firework-bloom" style="--x:27%;--y:62%;--c:#75ff88;animation-delay:1.6s"></div>
-<div class="firework-bloom" style="--x:82%;--y:68%;--c:#d77aff;animation-delay:.55s"></div>
+<div class="firework-bloom" style="--x:19%;--y:25%;--c:#ffcc45;animation-delay:0s"></div>
+<div class="firework-bloom" style="--x:81%;--y:36%;--c:#ff477e;animation-delay:1.05s"></div>
+<div class="firework-bloom" style="--x:52%;--y:20%;--c:#58eaff;animation-delay:2.1s"></div>
+<div class="firework-bloom" style="--x:23%;--y:58%;--c:#75ff88;animation-delay:1.6s"></div>
+<div class="firework-bloom" style="--x:80%;--y:62%;--c:#d77aff;animation-delay:.55s"></div>
 <main><section class="poster">
 <div class="crown">👑</div><div class="top-ribbon" id="senderBanner">❤️ <span id="senderName">आपकी तरफ़ से</span> ❤️</div>
 <h1>Happy New Year</h1><div class="year">2027</div><div class="sub-ribbon">नए साल की ढेर सारी शुभकामनाएँ 💗</div>
