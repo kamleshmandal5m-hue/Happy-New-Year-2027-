@@ -143,7 +143,7 @@ filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
 @keyframes fireworkBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.04)}10%{opacity:1}48%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
 
 /* Full-screen high-visibility canvas fireworks */
-canvas#fx{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:999999!important;pointer-events:none!important;mix-blend-mode:screen!important}
+canvas#fx{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:2147483647!important;pointer-events:none!important;mix-blend-mode:normal!important;filter:saturate(1.65) contrast(1.12)!important;isolation:isolate!important}
 #fireworksLayer{display:none!important}
 </style></head>
 <body><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
@@ -217,7 +217,7 @@ function frame(now){
   const p=particles[i];p.px=p.x;p.py=p.y;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.life--;
   if(p.life<=0){particles.splice(i,1);continue}
   let alpha=Math.min(1,p.life/18);if(p.twinkle&&Math.sin(now*.035+p.seed)>0.55)alpha*=.28;
-  ctx.globalAlpha=alpha;ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';ctx.shadowBlur=7;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+  ctx.globalAlpha=alpha;ctx.strokeStyle=p.color;ctx.lineWidth=p.size*1.35;ctx.lineCap='round';ctx.shadowBlur=11;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.size*.45,0,Math.PI*2);ctx.fill();
  }
  ctx.shadowBlur=0;ctx.globalAlpha=1;
