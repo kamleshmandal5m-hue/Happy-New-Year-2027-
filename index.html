@@ -141,6 +141,15 @@ repeating-conic-gradient(from 0deg,var(--c) 0deg 1deg,transparent 1deg 5deg);
 filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
 .firework-bloom:after{content:"";position:absolute;inset:45%;border-radius:50%;background:#fff;box-shadow:0 0 18px 10px var(--c),0 0 48px 24px var(--c)}
 @keyframes fireworkBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.04)}10%{opacity:1}48%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
+
+/* Reliable DOM fireworks: visible rockets launch from bottom and burst behind the translucent poster */
+canvas#fx{display:none!important}
+#fireworksLayer{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.poster{position:relative;z-index:2}
+.fw-rocket{position:fixed;left:var(--x);top:105vh;width:5px;height:18px;border-radius:50%;background:linear-gradient(to top,#ff8b24,#fff);box-shadow:0 0 8px 3px var(--c),0 0 18px 6px var(--c);animation:fwRise 1.25s cubic-bezier(.2,.65,.25,1) forwards}
+@keyframes fwRise{to{top:var(--burst-y)}}
+.fw-spark{position:fixed;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:var(--c);box-shadow:0 0 7px 2px var(--c),0 0 15px var(--c);animation:fwFly var(--dur) ease-out forwards}
+@keyframes fwFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15)}}
 </style></head>
 <body><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
 <main><section class="poster">
@@ -173,38 +182,37 @@ clearPhoto.onclick=()=>{selectedPhoto=null;photoInput.value='';chosenPhoto.remov
 const target=new Date(2027,0,1).getTime();function tick(){let x=Math.max(0,target-Date.now());const vals=[Math.floor(x/86400000),Math.floor(x/3600000)%24,Math.floor(x/60000)%60,Math.floor(x/1000)%60];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(!x)document.querySelector('.invite').textContent='🎉 नया साल आ गया! 🎉'}tick();setInterval(tick,1000);
 async function uploadPhoto(file){if(!SUPABASE_URL||!SUPABASE_ANON_KEY)throw new Error('फोटो स्टोरेज सेटिंग उपलब्ध नहीं है।');const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase()||'jpg';const path=crypto.randomUUID()+'.'+ext;const endpoint=SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/'+BUCKET+'/'+path;const res=await fetch(endpoint,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':file.type||'image/jpeg','x-upsert':'false'},body:file});if(!res.ok)throw new Error('फोटो अपलोड नहीं हुई। Storage bucket और upload permission जाँचें।');await trackEvent('photo_upload');return SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/public/'+BUCKET+'/'+path}
 document.getElementById('share').onclick=async()=>{trackEvent('share_click');const n=name.value.trim();if(!n){name.focus();alert('पहले अपना नाम लिखें, फिर अपने नाम से शुभकामना भेजें।');return}const btn=document.getElementById('share');btn.disabled=true;btn.textContent='फोटो सेव हो रही है…';try{let photoUrl=sharedPhoto;if(selectedPhoto)photoUrl=await uploadPhoto(selectedPhoto);const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('from',n);if(photoUrl)u.searchParams.set('photo',photoUrl);const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।\n\nयहाँ खोलें: '+u.toString();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent='🟢 अपने नाम से भेजें'}};
-const c=document.getElementById('fx'),ctx=c.getContext('2d',{alpha:true});
-let W=0,H=0,parts=[],rockets=[],lastLaunch=0,lastFrame=0,kind=0;
-const palette=['#ffd45a','#ff493f','#52ff9b','#50cfff','#ff62c8','#fff1c5','#b78aff','#ff8b35'];
-function size(){const d=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;c.width=Math.round(W*d);c.height=Math.round(H*d);c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0)}
-addEventListener('resize',size,{passive:true});size();
-function launch(x){const color=palette[(Math.random()*palette.length)|0];rockets.push({x:x??W*(.12+Math.random()*.76),y:H+18,vx:(Math.random()-.5)*.45,vy:-(8.5+Math.random()*2.3),target:H*(.14+Math.random()*.36),color,trail:[]})}
-function particle(x,y,a,s,color,life,g,d,gl){parts.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life,color,g,d,gl})}
-function burst(x,y,base){
- const type=kind++%10,n=[125,105,112,90,88,150,120,95,110,135][type],col=()=>palette[(Math.random()*palette.length)|0];
- for(let i=0;i<n;i++){let a=2*Math.PI*i/n+(Math.random()-.5)*.035,sp=3+Math.random()*2.5,color=base,life=70+Math.random()*30,g=.035,d=.986,gl=false;
- if(type===0){sp=2.4+Math.random()*5.6;color=i%7===0?'#fff':base;life=85;gl=true}
- if(type===1){sp=1.8+Math.random()*4.2;color=i%4===0?col():base}
- if(type===2){sp=5.3+Math.random()*.6;life=90;gl=true}
- if(type===3){sp=2+Math.random()*3;life=145;g=.075;d=.994;color=i%3===0?'#fff1c5':base;gl=true}
- if(type===4){const arm=Math.floor(i/(n/8));a=arm*Math.PI/4+(Math.random()-.5)*.22;sp=3.5+Math.random()*3;life=110;g=.065;d=.992;color=arm%2?base:'#fff0bd';gl=true}
- if(type===5){sp=2.5+Math.random()*6;color=i%3===0?col():base}
- if(type===6){sp=1.2+Math.random()*6.5;life=60;g=.05;gl=true;color=i%2?base:'#fff'}
- if(type===7){a=i/n*Math.PI*2;sp=5.4+Math.sin(a*2)*1.1;life=90;g=.025}
- if(type===8){a=i/n*Math.PI*2+Math.sin(i*.42)*.32;sp=2.3+Math.random()*5.4;life=100;g=.045;color=i%5===0?col():base;gl=true}
- if(type===9){sp=2+Math.random()*6;life=125;g=.06;d=.993;color=i%6===0?'#fff':(i%2?base:col());gl=true}
- particle(x,y,a,sp,color,life,g,d,gl)}
- if(type===5||type===6){for(let k=0;k<3;k++){const a=Math.random()*Math.PI*2;for(let j=0;j<12;j++)particle(x,y,a+j*.52,.8+Math.random()*2,col(),40,.07,.97,true)}}
+const layer=document.createElement('div');layer.id='fireworksLayer';document.body.appendChild(layer);
+const fwColors=['#ffd34e','#ff3d4f','#4dff9b','#45c9ff','#ff62cf','#fff1c2','#b18aff','#ff8c35','#ffffff','#ffdf8a'];
+let fwType=0,fwTimer=null;
+function fwBurst(x,y,color,type){
+ const count=[115,100,120,95,90,145,125,105,115,135][type],base=Math.random()*Math.PI*2;
+ for(let i=0;i<count;i++){
+  let a=base+i/count*Math.PI*2,speed=95+Math.random()*125;
+  if(type===2)speed=185+Math.random()*30;
+  if(type===3)speed=75+Math.random()*110;
+  if(type===4){a=Math.floor(i/(count/8))*Math.PI/4+(Math.random()-.5)*.2;speed=120+Math.random()*110}
+  if(type===7)a+=Math.sin(i*.4)*.35;
+  if(type===9)speed=110+Math.random()*170;
+  const spark=document.createElement('i');spark.className='fw-spark';
+  const col=(type===1||type===5||type===8||type===9)&&i%4===0?fwColors[(Math.random()*fwColors.length)|0]:color;
+  spark.style.setProperty('--x',x+'px');spark.style.setProperty('--y',y+'px');spark.style.setProperty('--c',col);
+  spark.style.setProperty('--dx',(Math.cos(a)*speed)+'px');spark.style.setProperty('--dy',(Math.sin(a)*speed)+'px');
+  spark.style.setProperty('--dur',(1.35+Math.random()*.9)+'s');
+  layer.appendChild(spark);spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+ }
+ const glow=document.createElement('i');glow.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;width:30px;height:30px;border-radius:50%;background:'+color+';filter:blur(18px);opacity:.8;pointer-events:none';
+ layer.appendChild(glow);glow.animate([{transform:'translate(-50%,-50%) scale(.5)',opacity:.8},{transform:'translate(-50%,-50%) scale(8)',opacity:0}],{duration:850,easing:'ease-out'}).onfinish=()=>glow.remove();
 }
-function draw(t){const dt=Math.min(1.8,(t-lastFrame)/16.67||1);lastFrame=t;ctx.clearRect(0,0,W,H);
- if(t-lastLaunch>1450){launch();lastLaunch=t}
- for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=.018*dt;r.trail.push({x:r.x,y:r.y});if(r.trail.length>7)r.trail.shift();
- for(let j=1;j<r.trail.length;j++){const p=r.trail[j-1],q=r.trail[j];ctx.globalAlpha=j/r.trail.length;ctx.strokeStyle=r.color;ctx.lineWidth=1+j/r.trail.length*2;ctx.shadowBlur=15;ctx.shadowColor=r.color;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
- ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.shadowBlur=20;ctx.shadowColor=r.color;ctx.beginPath();ctx.arc(r.x,r.y,3,0,Math.PI*2);ctx.fill();
- if(r.y<=r.target||r.vy>-.5){burst(r.x,r.y,r.color);rockets.splice(i,1)}}
- for(const p of parts){p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=p.d;p.vy=p.vy*p.d+p.g*dt;p.life-=dt}
- parts=parts.filter(p=>p.life>0).slice(-950);ctx.globalCompositeOperation='lighter';
- for(const p of parts){ctx.globalAlpha=Math.min(1,p.life/18)*(p.gl?.72:1);ctx.strokeStyle=p.color;ctx.lineWidth=p.gl?1.7:2;ctx.shadowBlur=p.gl?9:13;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke()}
- ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.globalCompositeOperation='source-over';requestAnimationFrame(draw)}
-launch(W*.2);lastLaunch=performance.now();requestAnimationFrame(draw);
-document.getElementById('party').onclick=()=>{launch(W*.22);setTimeout(()=>launch(W*.5),250);setTimeout(()=>launch(W*.78),500)}</script></body></html>
+function fwLaunch(x){
+ const rocket=document.createElement('i');rocket.className='fw-rocket';
+ const color=fwColors[(Math.random()*fwColors.length)|0],burstY=16+Math.random()*39;
+ rocket.style.setProperty('--x',(x==null?8+Math.random()*84:x)+'vw');
+ rocket.style.setProperty('--burst-y',burstY+'vh');rocket.style.setProperty('--c',color);
+ layer.appendChild(rocket);
+ rocket.addEventListener('animationend',()=>{const b=rocket.getBoundingClientRect();fwBurst(b.left,b.top,color,fwType++%10);rocket.remove()},{once:true});
+}
+fwLaunch(20);setTimeout(()=>fwLaunch(50),420);setTimeout(()=>fwLaunch(80),850);
+fwTimer=setInterval(()=>fwLaunch(),1650);
+document.getElementById('party').onclick=()=>{fwLaunch(22);setTimeout(()=>fwLaunch(50),260);setTimeout(()=>fwLaunch(78),520)};
+</script></body></html>
