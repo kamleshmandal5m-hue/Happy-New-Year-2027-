@@ -139,7 +139,7 @@ main{z-index:2}
 (()=>{const SUPABASE_URL='https://iluixipxjjvknoahcodf.supabase.co';const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsdWl4aXB4amp2a25vYWhjb2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjU4NzcsImV4cCI6MjExMTQwMTg3N30.U1dJaIDy0E_qcDaQiGJrSARk5im3ZQYGvFR4ORAXl30';const BUCKET='newyear-photos';
 const params=new URLSearchParams(location.search),sender=params.get('from'),sharedPhoto=params.get('photo');const sbHeaders={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};
 async function trackEvent(event_type){try{await fetch(SUPABASE_URL+'/rest/v1/site_events',{method:'POST',headers:{...sbHeaders,Prefer:'return=minimal'},body:JSON.stringify({event_type,page_path:location.pathname,referrer:document.referrer||null})})}catch(e){}}
-async function loadPublicSettings(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SUPABASE_ANON_KEY}});if(!r.ok)return;const rows=await r.json(),s=rows[0];if(!s)return;document.querySelector('.top-ribbon').innerHTML='❤️ <span id="senderName">'+(document.getElementById('senderName').textContent)+'</span> ❤️';document.querySelector('.sub-ribbon').textContent=s.greeting_text;document.querySelector('.preview').textContent=s.shayari;document.querySelector('.greeting').textContent=s.site_title;if(s.fireworks_enabled===false)window.__fireworksOn=false;}catch(e){}}
+async function loadPublicSettings(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SUPABASE_ANON_KEY}});if(!r.ok)return;const rows=await r.json(),s=rows[0];if(!s)return;document.querySelector('.top-ribbon').innerHTML='❤️ <span id="senderName">'+(document.getElementById('senderName').textContent)+'</span> ❤️';document.querySelector('.sub-ribbon').textContent=s.greeting_text;document.querySelector('.preview').textContent=s.shayari;document.querySelector('.greeting').textContent=s.site_title;window.__fireworksOn=true;}catch(e){}}
 trackEvent('visit');loadPublicSettings();
 const name=document.getElementById('person'),preview=document.getElementById('preview');
 if(sender)document.getElementById('senderName').textContent=sender+' की तरफ़ से';
@@ -154,7 +154,7 @@ async function uploadPhoto(file){if(!SUPABASE_URL||!SUPABASE_ANON_KEY)throw new 
 document.getElementById('share').onclick=async()=>{trackEvent('share_click');const n=name.value.trim();if(!n){name.focus();alert('पहले अपना नाम लिखें, फिर अपने नाम से शुभकामना भेजें।');return}const btn=document.getElementById('share');btn.disabled=true;btn.textContent='फोटो सेव हो रही है…';try{let photoUrl=sharedPhoto;if(selectedPhoto)photoUrl=await uploadPhoto(selectedPhoto);const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('from',n);if(photoUrl)u.searchParams.set('photo',photoUrl);const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।\n\nयहाँ खोलें: '+u.toString();window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent='🟢 अपने नाम से भेजें'}};
 const c=document.getElementById('fx'),ctx=c.getContext('2d',{alpha:true,desynchronized:true});let W=0,H=0,D=1,parts=[],rockets=[],bursts=[],lastLaunch=0,lastFrame=0,lastPaint=0,rafOn=false;
 function size(){D=1;W=Math.floor(innerWidth);H=Math.floor(innerHeight);c.width=W;c.height=H;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}addEventListener('resize',size,{passive:true});size();
-const palette=['#ffd34e','#ff493d','#54ff86','#4bcaff','#ff65cf','#fff0b2'];
+window.__fireworksOn=true;const palette=['#ffd34e','#ff493d','#54ff86','#4bcaff','#ff65cf','#fff0b2'];
 function launch(x,y){const col=palette[(Math.random()*palette.length)|0];rockets.push({x:x??W*(.14+Math.random()*.72),y:H+8,vx:(Math.random()-.5)*.5,vy:-(9.5+Math.random()*1.5),targetY:y??H*(.23+Math.random()*.2),color:col})}
 function addSpark(x,y,angle,speed,life,color){if(parts.length>420)return;const vx=Math.cos(angle)*speed,vy=Math.sin(angle)*speed;parts.push({x,y,px:x,py:y,vx,vy,life,color})}
 function explode(x,y,color){
@@ -180,5 +180,5 @@ function draw(t){
  requestAnimationFrame(draw)
 }
 function startFx(){if(!rafOn&&!document.hidden){rafOn=true;lastFrame=performance.now();requestAnimationFrame(draw)}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rafOn=false;else startFx()});startFx();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rafOn=false;else startFx()});launch(W*.22,H*.34);launch(W*.5,H*.25);launch(W*.78,H*.34);startFx();
 document.getElementById('party').onclick=()=>{launch(W*.28,H*.3);launch(W*.5,H*.22);launch(W*.72,H*.3)};</script></body></html>
