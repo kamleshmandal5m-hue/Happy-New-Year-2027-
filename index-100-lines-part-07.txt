@@ -1,0 +1,100 @@
+ .rose-cluster.left{left:-78%!important}
+ .rose-cluster.right{right:-78%!important}
+}
+
+
+/* User-requested look: keep the existing heart exactly; reveal the galaxy over a true black sky */
+html,body{background:#000!important}
+#galaxy-sky{
+  z-index:0!important;
+  background:radial-gradient(ellipse at 50% 48%,#101326 0%,#050711 48%,#000 100%)!important;
+}
+#galaxy-sky:before{
+  opacity:.92!important;
+  filter:blur(10px) saturate(1.28)!important;
+}
+#galaxy-sky:after{opacity:.9!important}
+main{position:relative;z-index:2!important}
+.poster{
+  background:linear-gradient(180deg,rgba(0,0,0,.64),rgba(2,4,15,.58) 55%,rgba(0,0,0,.72))!important;
+  box-shadow:0 0 25px #42bfff66,inset 0 0 32px #ffb52c22!important;
+}
+/* Keep the reference heart outline and typography untouched. */
+
+/* Deep black space background: dense stars, soft Milky Way clouds, and moon.
+   Keep the galaxy diffuse across the full sky; never draw a horizontal ribbon. */
+html,body{background:#000!important}
+body{background:#000!important;isolation:isolate}
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:
+ radial-gradient(1.4px 1.4px at 4% 8%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 11% 32%,#d8eaff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 19% 76%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 26% 13%,#fff 98%,transparent),
+ radial-gradient(1.3px 1.3px at 34% 48%,#c9e4ff 98%,transparent),
+ radial-gradient(1px 1px at 42% 88%,#fff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 51% 22%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 59% 66%,#e8d9ff 98%,transparent),
+ radial-gradient(1.4px 1.4px at 68% 9%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 76% 42%,#d9ecff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 84% 82%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 94% 25%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 7% 91%,#b8d7ff 98%,transparent),
+ radial-gradient(1px 1px at 31% 29%,#fff 98%,transparent),
+ radial-gradient(1.2px 1.2px at 47% 57%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 72% 94%,#fff 98%,transparent);
+ background-size:100% 100%;opacity:.92
+}
+#galaxy-sky{position:fixed!important;inset:0!important;z-index:0!important;background:#000!important;overflow:hidden;pointer-events:none}
+#galaxy-sky:before{
+ content:"";position:absolute;inset:-18%;width:auto;height:auto;left:auto;top:auto;transform:none;border-radius:0;
+ background:
+ radial-gradient(ellipse at 18% 24%,rgba(65,105,210,.27),transparent 29%),
+ radial-gradient(ellipse at 76% 31%,rgba(120,54,170,.23),transparent 27%),
+ radial-gradient(ellipse at 43% 73%,rgba(34,112,185,.22),transparent 32%),
+ radial-gradient(ellipse at 88% 78%,rgba(76,42,140,.18),transparent 24%),
+ radial-gradient(ellipse at 50% 48%,rgba(90,110,190,.12),transparent 46%);
+ filter:blur(28px);opacity:.9
+}
+#galaxy-sky:after{
+ content:"";position:absolute;inset:0;
+ background-image:
+ radial-gradient(1.2px 1.2px at 14% 17%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 23% 59%,#d9eaff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 38% 11%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 48% 82%,#fff 98%,transparent),
+ radial-gradient(1.4px 1.4px at 63% 37%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 74% 67%,#d8dfff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 89% 13%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 96% 53%,#fff 98%,transparent),
+ radial-gradient(ellipse at 25% 38%,rgba(55,93,180,.15),transparent 22%),
+ radial-gradient(ellipse at 72% 62%,rgba(105,53,160,.14),transparent 25%);
+ background-size:100% 100%;opacity:.9;animation:galaxyPulse 7s ease-in-out infinite alternate
+}
+@keyframes galaxyPulse{from{filter:brightness(.8) saturate(1.05)}to{filter:brightness(1.35) saturate(1.3)}}
+#galaxy-sky .meteor{z-index:1}
+.moon{z-index:1!important;top:7vh;right:10vw;box-shadow:0 0 22px 8px #d7e9ff77,0 0 90px 32px #8cbcff35}
+#skyFlashes{z-index:1}
+main{position:relative!important;z-index:2!important;background:transparent!important}
+.poster,.poster:before{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;
+}
+
+/* Dense star ocean: thousands of tiny stars tiled across the entire black sky */
+body:after{
+ content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.96;
+ background-image:
+ radial-gradient(circle at 2px 3px,rgba(255,255,255,.95) 0 .65px,transparent 1.15px),
+ radial-gradient(circle at 7px 11px,rgba(185,218,255,.9) 0 .55px,transparent 1.1px),
+ radial-gradient(circle at 13px 5px,rgba(255,239,210,.85) 0 .55px,transparent 1.1px),
+ radial-gradient(circle at 4px 17px,rgba(215,190,255,.8) 0 .5px,transparent 1px),
+ radial-gradient(circle at 19px 13px,rgba(255,255,255,.72) 0 .45px,transparent .95px),
+ radial-gradient(circle at 3px 8px,rgba(255,255,255,.75) 0 .5px,transparent 1px);
+ background-size:23px 23px,31px 29px,43px 41px,59px 53px,71px 67px,97px 89px;
+ background-position:0 0,9px 13px,21px 7px,6px 31px,42px 19px,15px 47px;
+}
+#galaxy-sky:before{
+ background:
+ radial-gradient(ellipse at 18% 24%,rgba(65,105,210,.32),transparent 29%),
