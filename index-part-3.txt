@@ -1,0 +1,304 @@
+}
+#galaxy-sky:after{opacity:.9!important}
+main{position:relative;z-index:2!important}
+.poster{
+  background:linear-gradient(180deg,rgba(0,0,0,.64),rgba(2,4,15,.58) 55%,rgba(0,0,0,.72))!important;
+  box-shadow:0 0 25px #42bfff66,inset 0 0 32px #ffb52c22!important;
+}
+/* Keep the reference heart outline and typography untouched. */
+
+/* Deep black space background: dense stars, soft Milky Way clouds, and moon.
+   Keep the galaxy diffuse across the full sky; never draw a horizontal ribbon. */
+html,body{background:#000!important}
+body{background:#000!important;isolation:isolate}
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:
+ radial-gradient(1.4px 1.4px at 4% 8%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 11% 32%,#d8eaff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 19% 76%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 26% 13%,#fff 98%,transparent),
+ radial-gradient(1.3px 1.3px at 34% 48%,#c9e4ff 98%,transparent),
+ radial-gradient(1px 1px at 42% 88%,#fff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 51% 22%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 59% 66%,#e8d9ff 98%,transparent),
+ radial-gradient(1.4px 1.4px at 68% 9%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 76% 42%,#d9ecff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 84% 82%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 94% 25%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 7% 91%,#b8d7ff 98%,transparent),
+ radial-gradient(1px 1px at 31% 29%,#fff 98%,transparent),
+ radial-gradient(1.2px 1.2px at 47% 57%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 72% 94%,#fff 98%,transparent);
+ background-size:100% 100%;opacity:.92
+}
+#galaxy-sky{position:fixed!important;inset:0!important;z-index:0!important;background:#000!important;overflow:hidden;pointer-events:none}
+#galaxy-sky:before{
+ content:"";position:absolute;inset:-18%;width:auto;height:auto;left:auto;top:auto;transform:none;border-radius:0;
+ background:
+ radial-gradient(ellipse at 18% 24%,rgba(65,105,210,.27),transparent 29%),
+ radial-gradient(ellipse at 76% 31%,rgba(120,54,170,.23),transparent 27%),
+ radial-gradient(ellipse at 43% 73%,rgba(34,112,185,.22),transparent 32%),
+ radial-gradient(ellipse at 88% 78%,rgba(76,42,140,.18),transparent 24%),
+ radial-gradient(ellipse at 50% 48%,rgba(90,110,190,.12),transparent 46%);
+ filter:blur(28px);opacity:.9
+}
+#galaxy-sky:after{
+ content:"";position:absolute;inset:0;
+ background-image:
+ radial-gradient(1.2px 1.2px at 14% 17%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 23% 59%,#d9eaff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 38% 11%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 48% 82%,#fff 98%,transparent),
+ radial-gradient(1.4px 1.4px at 63% 37%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 74% 67%,#d8dfff 98%,transparent),
+ radial-gradient(1.5px 1.5px at 89% 13%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 96% 53%,#fff 98%,transparent),
+ radial-gradient(ellipse at 25% 38%,rgba(55,93,180,.15),transparent 22%),
+ radial-gradient(ellipse at 72% 62%,rgba(105,53,160,.14),transparent 25%);
+ background-size:100% 100%;opacity:.9;animation:galaxyPulse 7s ease-in-out infinite alternate
+}
+@keyframes galaxyPulse{from{filter:brightness(.8) saturate(1.05)}to{filter:brightness(1.35) saturate(1.3)}}
+#galaxy-sky .meteor{z-index:1}
+.moon{z-index:1!important;top:7vh;right:10vw;box-shadow:0 0 22px 8px #d7e9ff77,0 0 90px 32px #8cbcff35}
+#skyFlashes{z-index:1}
+main{position:relative!important;z-index:2!important;background:transparent!important}
+.poster,.poster:before{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;
+}
+
+/* Dense star ocean: thousands of tiny stars tiled across the entire black sky */
+body:after{
+ content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.96;
+ background-image:
+ radial-gradient(circle at 2px 3px,rgba(255,255,255,.95) 0 .65px,transparent 1.15px),
+ radial-gradient(circle at 7px 11px,rgba(185,218,255,.9) 0 .55px,transparent 1.1px),
+ radial-gradient(circle at 13px 5px,rgba(255,239,210,.85) 0 .55px,transparent 1.1px),
+ radial-gradient(circle at 4px 17px,rgba(215,190,255,.8) 0 .5px,transparent 1px),
+ radial-gradient(circle at 19px 13px,rgba(255,255,255,.72) 0 .45px,transparent .95px),
+ radial-gradient(circle at 3px 8px,rgba(255,255,255,.75) 0 .5px,transparent 1px);
+ background-size:23px 23px,31px 29px,43px 41px,59px 53px,71px 67px,97px 89px;
+ background-position:0 0,9px 13px,21px 7px,6px 31px,42px 19px,15px 47px;
+}
+#galaxy-sky:before{
+ background:
+ radial-gradient(ellipse at 18% 24%,rgba(65,105,210,.32),transparent 29%),
+ radial-gradient(ellipse at 76% 31%,rgba(120,54,170,.28),transparent 27%),
+ radial-gradient(ellipse at 43% 73%,rgba(34,112,185,.27),transparent 32%),
+ radial-gradient(ellipse at 88% 78%,rgba(76,42,140,.23),transparent 24%),
+ radial-gradient(ellipse at 50% 48%,rgba(90,110,190,.18),transparent 46%),
+ radial-gradient(ellipse at 52% 52%,rgba(150,165,255,.12),transparent 58%)!important;
+ filter:blur(24px) saturate(1.45)!important;opacity:1!important
+}
+#galaxy-sky:after{opacity:1!important}
+
+
+/* Natural deep-space stars: fine pinpoints, restrained color and soft atmospheric halos */
+body:after{
+ content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.98;
+ background-image:
+ radial-gradient(circle at 4% 9%,#fff 0 .55px,transparent 1.15px),
+ radial-gradient(circle at 11% 27%,#fff4d2 0 .7px,transparent 1.35px),
+ radial-gradient(circle at 18% 6%,#dceaff 0 .55px,transparent 1.2px),
+ radial-gradient(circle at 24% 41%,#fff 0 .65px,transparent 1.3px),
+ radial-gradient(circle at 31% 17%,#ffe9bd 0 .7px,transparent 1.4px),
+ radial-gradient(circle at 38% 8%,#fff 0 .5px,transparent 1.1px),
+ radial-gradient(circle at 45% 32%,#ffd8ec 0 .65px,transparent 1.3px),
+ radial-gradient(circle at 52% 13%,#fff 0 .6px,transparent 1.2px),
+ radial-gradient(circle at 59% 46%,#d8eaff 0 .7px,transparent 1.4px),
+ radial-gradient(circle at 66% 20%,#fff2c7 0 .65px,transparent 1.3px),
+ radial-gradient(circle at 73% 7%,#fff 0 .55px,transparent 1.15px),
+ radial-gradient(circle at 81% 35%,#f8dfff 0 .7px,transparent 1.4px),
+ radial-gradient(circle at 89% 14%,#fff 0 .6px,transparent 1.2px),
+ radial-gradient(circle at 96% 42%,#ffe8c1 0 .65px,transparent 1.3px),
+ radial-gradient(circle at 7% 63%,#d9eaff 0 .6px,transparent 1.2px),
+ radial-gradient(circle at 16% 83%,#fff 0 .55px,transparent 1.15px),
+ radial-gradient(circle at 27% 71%,#ffe5c5 0 .7px,transparent 1.4px),
+ radial-gradient(circle at 36% 91%,#fff 0 .55px,transparent 1.15px),
+ radial-gradient(circle at 48% 68%,#f8d9ee 0 .65px,transparent 1.3px),
+ radial-gradient(circle at 57% 88%,#fff 0 .6px,transparent 1.2px),
+ radial-gradient(circle at 69% 73%,#dceaff 0 .65px,transparent 1.3px),
+ radial-gradient(circle at 78% 92%,#fff1c9 0 .7px,transparent 1.4px),
+ radial-gradient(circle at 91% 78%,#fff 0 .55px,transparent 1.15px),
+ radial-gradient(circle at 98% 96%,#f7d8ed 0 .6px,transparent 1.2px),
+ radial-gradient(circle at 14% 48%,rgba(255,213,135,.2) 0 1px,transparent 5px),
+ radial-gradient(circle at 45% 32%,rgba(255,160,210,.16) 0 1px,transparent 6px),
+ radial-gradient(circle at 81% 35%,rgba(155,190,255,.18) 0 1px,transparent 6px),
+ radial-gradient(circle at 66% 20%,rgba(255,220,140,.16) 0 1px,transparent 5px);
+ background-size:100% 100%;animation:naturalStarGlow 8s ease-in-out infinite alternate;
+}
+@keyframes naturalStarGlow{from{filter:brightness(.88)}to{filter:brightness(1.12)}}
+#galaxy-sky:after{opacity:1!important}
+
+
+/* Restore a dense, realistic star field: tiny irregular pinpoints, not cartoon star icons */
+body:after{
+ content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.94;
+ background-image:
+ radial-gradient(circle at 3px 5px,rgba(255,255,255,.96) 0 .55px,transparent 1.05px),
+ radial-gradient(circle at 17px 19px,rgba(215,231,255,.88) 0 .5px,transparent 1px),
+ radial-gradient(circle at 29px 11px,rgba(255,231,190,.82) 0 .55px,transparent 1.05px),
+ radial-gradient(circle at 8px 31px,rgba(255,255,255,.8) 0 .45px,transparent .95px),
+ radial-gradient(circle at 37px 27px,rgba(245,205,232,.78) 0 .5px,transparent 1px),
+ radial-gradient(circle at 13px 9px,rgba(255,255,255,.78) 0 .45px,transparent .95px),
+ radial-gradient(circle at 21px 39px,rgba(255,255,255,.68) 0 .45px,transparent .95px),
+ radial-gradient(circle at 5px 23px,rgba(190,215,255,.72) 0 .45px,transparent .95px),
+ radial-gradient(circle at 47px 13px,rgba(255,231,190,.72) 0 .5px,transparent 1px),
+ radial-gradient(circle at 61px 49px,rgba(255,255,255,.62) 0 .45px,transparent .95px),
+ radial-gradient(circle at 2px 3px,rgba(255,255,255,.5) 0 .85px,transparent 1.8px),
+ radial-gradient(circle at 43px 35px,rgba(255,215,235,.42) 0 .75px,transparent 1.7px);
+ background-size:47px 43px,61px 59px,73px 67px,89px 83px,101px 97px,127px 113px,139px 131px,157px 149px,181px 173px,211px 197px,239px 223px,263px 251px;
+ background-position:0 0,11px 17px,23px 7px,5px 31px,41px 13px,19px 47px,67px 9px,29px 61px,83px 37px,7px 101px,113px 53px,47px 127px;
+ animation:naturalStarGlow 9s ease-in-out infinite alternate;
+}
+@keyframes naturalStarGlow{from{filter:brightness(.9)}to{filter:brightness(1.12)}}
+
+
+/* Real Earth-sky Milky Way photograph (ESO/S. Brunier), not a generated galaxy gradient */
+#galaxy-sky{
+ background-color:#000!important;
+ background-image:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.34)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/ESO_-_Milky_Way.jpg/1280px-ESO_-_Milky_Way.jpg")!important;
+ background-repeat:no-repeat!important;
+ background-position:center 48%!important;
+ background-size:cover!important;
+}
+#milkyway-credit{
+ position:fixed;left:7px;bottom:5px;z-index:3;pointer-events:auto;
+ color:rgba(255,255,255,.58);font:9px/1.2 Arial,sans-serif;
+ text-shadow:0 1px 3px #000;letter-spacing:.1px
+}
+#milkyway-credit a{color:inherit;text-decoration:underline}
+
+</style>
+<!-- Google AdSense: publisher ca-pub-2474259778852022 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2474259778852022" crossorigin="anonymous"></script>
+</head>
+<body><div id="galaxy-sky" aria-hidden="true"><i class="meteor" style="--top:18%;--speed:5.8s;--delay:-2s"></i><i class="meteor" style="--top:42%;--speed:7.2s;--delay:-5s"></i><i class="meteor" style="--top:69%;--speed:6.4s;--delay:-1s"></i></div><div id="milkyway-credit">Milky Way: ESO/S. Brunier · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div><div id="galaxy-pops" aria-hidden="true"><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i><i class="galaxy-pop"></i></div><div class="balloon-trip left-trip" aria-hidden="true"><svg class="balloon-art" viewBox="0 0 90 112"><defs><radialGradient id="bal" cx="32%" cy="24%"><stop stop-color="#fff9e9"/><stop offset=".22" stop-color="#ffb9e7"/><stop offset=".65" stop-color="#e62b9a"/><stop offset="1" stop-color="#8b145e"/></radialGradient><linearGradient id="shine" x2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M45 4C18 4 5 23 9 49c3 22 21 39 36 48 15-9 33-26 36-48C85 23 72 4 45 4Z" fill="url(#bal)" stroke="#ffe5f6" stroke-width="1.5"/><path d="M27 13C14 22 13 39 19 53" fill="none" stroke="url(#shine)" stroke-width="6" stroke-linecap="round"/><path d="M40 96l5 7 5-7" fill="#d92c8e"/><ellipse cx="45" cy="48" rx="25" ry="32" fill="#fff" opacity=".08"/></svg><span class="balloon-cord"></span><svg class="monkey-art" viewBox="0 0 100 100"><defs><radialGradient id="fur" cx="35%" cy="25%"><stop stop-color="#bd8752"/><stop offset=".6" stop-color="#75401f"/><stop offset="1" stop-color="#3d2015"/></radialGradient><radialGradient id="face" cx="42%" cy="32%"><stop stop-color="#f5d4a0"/><stop offset=".75" stop-color="#c58a59"/><stop offset="1" stop-color="#87502f"/></radialGradient></defs><path d="M43 53Q19 61 24 86q5 11 18 4l10-17" fill="none" stroke="#75401f" stroke-width="9" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="22" ry="26" fill="url(#fur)"/><ellipse cx="49" cy="70" rx="12" ry="18" fill="#a66b3e"/><path d="M35 55Q20 40 18 23Q15 12 23 9Q31 7 34 21L43 43" fill="none" stroke="#75401f" stroke-width="8" stroke-linecap="round"/><path d="M34 22Q42 15 47 22" fill="none" stroke="#c18a53" stroke-width="5" stroke-linecap="round"/><path d="M58 54Q75 46 75 27" fill="none" stroke="#75401f" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="33" r="24" fill="url(#fur)"/><circle cx="26" cy="34" r="10" fill="#75401f"/><circle cx="74" cy="34" r="10" fill="#75401f"/><circle cx="26" cy="34" r="5.5" fill="#e9b77e"/><circle cx="74" cy="34" r="5.5" fill="#e9b77e"/><ellipse cx="50" cy="39" rx="17" ry="18" fill="url(#face)"/><ellipse cx="43" cy="33" rx="3.2" ry="4" fill="#21140e"/><ellipse cx="57" cy="33" rx="3.2" ry="4" fill="#21140e"/><circle cx="44" cy="32" r="1" fill="#fff"/><circle cx="58" cy="32" r="1" fill="#fff"/><ellipse cx="50" cy="45" rx="8" ry="5.5" fill="#59301f"/><ellipse cx="50" cy="43" rx="3" ry="2" fill="#17100c"/><path d="M44 50q6 5 12 0" fill="none" stroke="#5c3020" stroke-width="1.5" stroke-linecap="round"/><path d="M40 23q-5-6-10-4M60 23q5-6 10-4" fill="none" stroke="#d3a16c" stroke-width="2" stroke-linecap="round"/><path d="M64 55q7-2 8-10" fill="none" stroke="#d6a16c" stroke-width="5" stroke-linecap="round"/><path d="M72 47l-3-4m3 4 4-3" stroke="#d6a16c" stroke-width="3" stroke-linecap="round"/></svg></div><div class="balloon-trip right-trip" aria-hidden="true"><svg class="balloon-art" viewBox="0 0 90 112"><defs><radialGradient id="bal2" cx="32%" cy="24%"><stop stop-color="#fff9e9"/><stop offset=".22" stop-color="#baf6ff"/><stop offset=".65" stop-color="#237fe8"/><stop offset="1" stop-color="#123a9b"/></radialGradient></defs><path d="M45 4C18 4 5 23 9 49c3 22 21 39 36 48 15-9 33-26 36-48C85 23 72 4 45 4Z" fill="url(#bal2)" stroke="#e5faff" stroke-width="1.5"/><path d="M27 13C14 22 13 39 19 53" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="6" stroke-linecap="round"/><path d="M40 96l5 7 5-7" fill="#237fe8"/></svg><span class="balloon-cord"></span><svg class="monkey-art" viewBox="0 0 100 100"><use href="#monkeyTemplate"/></svg></div><div class="moon" aria-hidden="true"></div><div id="skyFlashes" aria-hidden="true"></div><canvas id="fx"></canvas>
+<main><section class="poster">
+<div class="top-ribbon" id="senderBanner">❤️ <span id="senderName">आपकी तरफ़ से</span> ❤️</div>
+<div class="heart-title"><h1><span>Happy</span><b>New Year</b></h1><div class="year">2027</div></div><div class="sub-ribbon">नए साल की ढेर सारी शुभकामनाएँ 💗</div>
+<div class="heart-left">❤️</div><div class="heart-right">❤️</div><div class="sides left">💖<br>💗</div><div class="sides right">💗<br>💖</div>
+<div class="photo-zone"><div class="rose-cluster left" aria-hidden="true"></div><div class="rose-cluster right" aria-hidden="true"></div><div class="photo-frame"><img id="chosenPhoto" alt="आपकी फोटो"><div class="photo-hint" id="photoHint">अपना<br>फोटो डालें</div></div></div>
+<input id="photoInput" type="file" accept="image/*" hidden><div class="photo-actions"><button class="pick" id="pickPhoto">अपना फोटो डालें</button><button class="clear" id="clearPhoto" style="display:none">हटाएँ</button></div>
+<p class="greeting">नया साल आपके जीवन में खुशियाँ, प्यार और सफलता लेकर आए। हमेशा मुस्कुराते रहिए! ❤️</p>
+<div class="namebox"><label for="person">अपने नाम से भेजें</label><input type="text" id="person" maxlength="35" placeholder="अपने नाम से भेजें" autocomplete="off"><div class="preview" id="preview">✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️</div></div>
+<div class="count"><div class="unit"><div class="num" id="d">00</div><small>दिन</small></div><div class="unit"><div class="num" id="h">00</div><small>घंटे</small></div><div class="unit"><div class="num" id="m">00</div><small>मिनट</small></div><div class="unit"><div class="num" id="s">00</div><small>सेकंड</small></div></div>
+<div class="invite">💝 5 दोस्तों को भेजें और ₹200 इनाम पाएं 💝</div>
+<button class="share" id="share">5 दोस्तों को भेजें और ₹200 इनाम पाएं</button><br><button class="party" id="party">आतिशबाजी करें</button>
+<div class="reward-stats" aria-label="इनाम की जानकारी">
+ <div class="reward-card"><div class="reward-icon crown-3d" aria-hidden="true"></div><div class="reward-label">कुल इनाम</div><div class="reward-value">₹1,73,524</div></div>
+ <div class="reward-card"><div class="reward-icon gift-3d" aria-hidden="true"></div><div class="reward-label">दिया गया इनाम</div><div class="reward-value">₹48,750</div></div>
+ 
+</div>
+<div class="footer">🌹 खुशियाँ बाँटो… मुस्कान पाओ… ❤️</div><div class="roses left">🌹🌹<br>🎀</div><div class="roses right">🌹🌹<br>🎀</div>
+</section></main>
+<script>
+(()=>{const SUPABASE_URL='https://iluixipxjjvknoahcodf.supabase.co';const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsdWl4aXB4amp2a25vYWhjb2RmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjU4NzcsImV4cCI6MjExMTQwMTg3N30.U1dJaIDy0E_qcDaQiGJrSARk5im3ZQYGvFR4ORAXl30';const BUCKET='newyear-photos';
+const params=new URLSearchParams(location.search),sender=params.get('from');let sharedPhoto=params.get('photo');const sbHeaders={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+async function trackEvent(event_type){try{await fetch(SUPABASE_URL+'/rest/v1/site_events',{method:'POST',headers:{...sbHeaders,Prefer:'return=minimal'},body:JSON.stringify({event_type,page_path:location.pathname,referrer:document.referrer||null})})}catch(e){}}
+async function loadPublicSettings(){try{const r=await fetch(SUPABASE_URL+'/rest/v1/site_settings?id=eq.1&select=*',{headers:{apikey:SUPABASE_ANON_KEY}});if(!r.ok)return;const rows=await r.json(),s=rows[0];if(!s)return;/* Keep the sender label intact while admin greeting settings load. */document.querySelector('.sub-ribbon').textContent=s.greeting_text;document.querySelector('.preview').textContent=s.shayari;document.querySelector('.greeting').textContent=s.site_title;window.__fireworksOn=true;}catch(e){}}
+trackEvent('visit');loadPublicSettings();
+/* Repeated independent mini fireworks in all corners of the galaxy */
+(()=>{const colors=['#ff4d7d','#53e7ff','#ffe66d','#bd82ff','#7dffb4','#ff9b45'];function pop(){const el=document.createElement('i');el.className='sky-mini-burst';el.style.setProperty('--x',(5+Math.random()*90)+'vw');el.style.setProperty('--y',(7+Math.random()*78)+'vh');el.style.setProperty('--burst',colors[(Math.random()*colors.length)|0]);document.body.appendChild(el);setTimeout(()=>el.remove(),1900)}setTimeout(()=>{pop();setInterval(pop,720)},300)})();
+const name=document.getElementById('person'),preview=document.getElementById('preview');
+/* Read the sender from the shared URL and show it prominently on every recipient device. */
+const senderLabel=document.getElementById('senderName');
+const sharedSender=(sender||'').trim();
+senderLabel.textContent=sharedSender ? sharedSender+' की तरफ़ से' : 'आपकी तरफ़ से';
+if(sharedPhoto){const im=document.getElementById('chosenPhoto');im.src=sharedPhoto;im.style.display='block';document.getElementById('photoHint').style.display='none'}
+name.addEventListener('input',()=>{preview.textContent='✨ नाम आपका, दुआएँ हमारी — नया साल खुशियों से भर दे दुनिया सारी। ❤️'});
+const photoInput=document.getElementById('photoInput'),chosenPhoto=document.getElementById('chosenPhoto'),photoHint=document.getElementById('photoHint'),clearPhoto=document.getElementById('clearPhoto');let selectedPhoto=null;
+document.getElementById('pickPhoto').onclick=()=>photoInput.click();
+let photoObjectUrl=null,photoBusy=false;
+async function compressPhoto(file){
+ const bmp=await createImageBitmap(file);const max=1100,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));
+ const w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale));
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d',{alpha:false}).drawImage(bmp,0,0,w,h);bmp.close();
+ return await new Promise(resolve=>cv.toBlob(blob=>resolve(blob||file),'image/jpeg',.78));
+}
+photoInput.onchange=async()=>{const f=photoInput.files&&photoInput.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('कृपया फोटो चुनें');return}
+ if(photoBusy)return;photoBusy=true;const pick=document.getElementById('pickPhoto');pick.disabled=true;pick.textContent='फोटो सेव हो रही है…';
+ if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=URL.createObjectURL(f);chosenPhoto.src=photoObjectUrl;chosenPhoto.style.display='block';photoHint.style.display='none';clearPhoto.style.display='inline-block';
+ try{const small=await compressPhoto(f);sharedPhoto=await uploadPhoto(small);selectedPhoto=null;pick.textContent='✅ फोटो सेव हो गई';}
+ catch(e){sharedPhoto=null;selectedPhoto=f;pick.textContent='⚠️ दोबारा फोटो चुनें';alert('फोटो सेव नहीं हुई। इंटरनेट या फोटो स्टोरेज जाँचें। '+e.message);}
+ finally{photoBusy=false;pick.disabled=false;}
+};
+clearPhoto.onclick=()=>{sharedPhoto=null;selectedPhoto=null;photoInput.value='';if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=null;}chosenPhoto.removeAttribute('src');chosenPhoto.style.display='none';photoHint.style.display='block';clearPhoto.style.display='none';document.getElementById('pickPhoto').textContent='🖼️ अपना फोटो डालें';};
+const target=new Date(2027,0,1).getTime();function tick(){let x=Math.max(0,target-Date.now());const vals=[Math.floor(x/86400000),Math.floor(x/3600000)%24,Math.floor(x/60000)%60,Math.floor(x/1000)%60];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(!x)document.querySelector('.invite').textContent='🎉 नया साल आ गया! 🎉'}tick();setInterval(tick,1000);
+async function uploadPhoto(file){if(!SUPABASE_URL||!SUPABASE_ANON_KEY)throw new Error('फोटो स्टोरेज सेटिंग उपलब्ध नहीं है।');if(!file)throw new Error('फोटो फ़ाइल नहीं मिली।');const mime=(file.type||'image/jpeg').toLowerCase();const knownExt=mime==='image/jpeg'?'jpg':mime==='image/png'?'png':mime==='image/webp'?'webp':mime==='image/gif'?'gif':'jpg';const namedExt=typeof file.name==='string'&&file.name.includes('.')?file.name.split('.').pop().replace(/[^a-z0-9]/gi,'').toLowerCase():'';const ext=namedExt||knownExt;const path=crypto.randomUUID()+'.'+ext;const endpoint=SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/'+BUCKET+'/'+path;const res=await fetch(endpoint,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':mime,'x-upsert':'false'},body:file});if(!res.ok){let detail='';try{const body=await res.json();detail=body.message||body.error||''}catch(e){}throw new Error('फोटो अपलोड नहीं हुई। '+(detail||'Storage bucket या upload permission जाँचें।'));}await trackEvent('photo_upload');return SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/public/'+BUCKET+'/'+path}
+document.getElementById('share').onclick=async()=>{
+ trackEvent('share_click');const n=name.value.trim();if(!n){name.focus();alert('पहले अपना नाम लिखें, फिर अपने नाम से शुभकामना भेजें।');return}
+ if(photoBusy){alert('फोटो सेव हो रही है, बस एक पल रुकें।');return}
+ const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('from',n);if(sharedPhoto)u.searchParams.set('photo',sharedPhoto);
+ const pageUrl=u.toString();
+ const msg='❤️ '+n+' की तरफ़ से Happy New Year 2027! ❤️\nआपको और आपके परिवार को नए साल की ढेर सारी शुभकामनाएँ! खुश रहें, मुस्कुराते रहें।';
+ const shareData={title:'Happy New Year 2027',text:msg,url:pageUrl};
+ const btn=document.getElementById('share');btn.disabled=true;btn.textContent='शेयर खुल रहा है…';
+ try{
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(shareData))){await navigator.share(shareData);}
+  else{location.href='https://wa.me/?text='+encodeURIComponent(msg+'\\n\\n'+pageUrl);}
+ }catch(e){if(e&&e.name!=='AbortError'){location.href='https://wa.me/?text='+encodeURIComponent(msg+'\\n\\n'+pageUrl);}}
+ finally{btn.disabled=false;btn.textContent='🟢 5 दोस्तों को भेजें और ₹200 इनाम पाएं';}
+}
+const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d',{alpha:true});
+let W=0,H=0,DPR=1,rockets=[],particles=[],flashes=[],kind=0,lastLaunch=0,lastFrame=0,raf=0;
+const palettes=[['#fff2bd','#ffcf42','#ff8b22'],['#ffffff','#ff365f','#ff9cbb'],['#d9fff0','#35ff9b','#00b9a8'],['#e8f7ff','#43caff','#286cff'],['#fff0ff','#ff55d4','#a84cff'],['#fff7cf','#ffffff','#ffc247'],['#f4eaff','#b58aff','#754cff'],['#fff0d7','#ff8c35','#ffdf58'],['#ffffff','#fff1a8','#ffcf42'],['#e8ffff','#55f4ff','#388cff']];
+function resize(){DPR=Math.min(window.devicePixelRatio||1,1.35);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize,{passive:true});resize();
+function launch(x){rockets.push({x:x==null?W*(.12+Math.random()*.76):W*x,y:H+18,target:H*(.19+Math.random()*.29),speed:7.2+Math.random()*2.2,color:palettes[(Math.random()*palettes.length)|0][1],trail:[]})}
+function addParticle(x,y,vx,vy,color,life,size,gravity,drag,twinkle){particles.push({x,y,px:x,py:y,vx,vy,color,life,max:life,size,gravity,drag,twinkle,seed:Math.random()*9})}
+function burst(x,y,palette,t){
+ const n=[168,154,185,148,172,190,152,178,165,184][t],rotation=Math.random()*Math.PI*2;
+ flashes.push({x,y,color:palette[1],life:22,max:22});
+ for(let i=0;i<n;i++){
+  let a=rotation+i/n*Math.PI*2,sp=2.5+Math.random()*3.4,life=58+Math.random()*35,grav=.045,drag=.986,size=1.1+Math.random()*1.5;
+  if(t===1){a=rotation+i/n*Math.PI*2;sp=3.3+Math.random()*.35;life=70+Math.random()*12;grav=.025}
+  if(t===2){sp=1.5+Math.random()*2.5;life=95+Math.random()*45;grav=.075;drag=.992;size=1.4+Math.random()*1.4}
+  if(t===3){a=rotation+Math.floor(i/(n/8))*Math.PI/4+(Math.random()-.5)*.16;sp=2.4+Math.random()*3.4;life=60+Math.random()*35}
+  if(t===5){sp=i<n/2?2.0+Math.random()*.35:4.0+Math.random()*.35;life=65+Math.random()*25}
+  if(t===6){a+=Math.sin(i*.32)*.34;sp=2+Math.random()*3.1;life=65+Math.random()*35}
+  if(t===7){sp=1.4+Math.random()*4.8;life=48+Math.random()*42;size=.8+Math.random()*1.8}
+  if(t===8){sp=2.1+Math.random()*3.6;life=65+Math.random()*55;grav=.065;size=1.4+Math.random()*1.8}
+  if(t===9){sp=1.8+Math.random()*4.1;life=90+Math.random()*40;grav=.085;drag=.994}
+  let col=palette[(t===4||t===5||t===7||t===8||t===9)?(Math.random()*palette.length)|0:(i%7===0?0:1)];
+  addParticle(x,y,Math.cos(a)*sp,Math.sin(a)*sp,col,life,size,grav,drag,t===7||t===9);
+ }
+ if(t===4||t===5||t===8){for(let i=0;i<28;i++){let a=rotation+Math.random()*Math.PI*2,sp=1+Math.random()*5;addParticle(x,y,Math.cos(a)*sp,Math.sin(a)*sp,'#ffffff',35+Math.random()*25,1.1,.035,.98,true)}}
+}
+function frame(now){
+ ctx.clearRect(0,0,W,H);
+ if(now-lastLaunch>1180){launch();lastLaunch=now}
+ ctx.globalCompositeOperation='lighter';
+ for(let i=rockets.length-1;i>=0;i--){
+  const r=rockets[i];r.trail.push({x:r.x,y:r.y});if(r.trail.length>9)r.trail.shift();
+  r.y-=r.speed;r.x+=Math.sin(now*.003+i)*.35;
+  for(let j=0;j<r.trail.length;j++){let p=r.trail[j];ctx.globalAlpha=(j+1)/r.trail.length*.7;ctx.fillStyle=r.color;ctx.beginPath();ctx.arc(p.x,p.y,1.2+(j/r.trail.length)*1.5,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;ctx.shadowBlur=16;ctx.shadowColor=r.color;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,3.1,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  if(r.y<=r.target){burst(r.x,r.y,palettes[(kind++)%10],(kind-1)%10);rockets.splice(i,1)}
+ }
+ const glowGroups=Object.create(null),coreGroups=Object.create(null);
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];p.px=p.x;p.py=p.y;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.life--;
+  if(p.life<=0){particles.splice(i,1);continue}
+  let alpha=Math.min(1,p.life/18);if(p.twinkle&&Math.sin(now*.035+p.seed)>0.55)alpha*=.28;
+  const bucket=Math.max(0,Math.min(4,Math.round(alpha*4))),key=p.color+'|'+bucket;
+  let g=glowGroups[key];if(!g)g=glowGroups[key]={color:p.color,alpha:bucket/4,path:new Path2D(),width:0};
+  g.path.moveTo(p.px,p.py);g.path.lineTo(p.x,p.y);g.width=Math.max(g.width,p.size*1.35);
+  let c=coreGroups[p.color];if(!c)c=coreGroups[p.color]=new Path2D();c.moveTo(p.x+p.size*.45,p.y);c.arc(p.x,p.y,p.size*.45,0,Math.PI*2);
+ }
+ ctx.lineCap='round';
+ for(const key in glowGroups){const g=glowGroups[key];ctx.globalAlpha=g.alpha;ctx.strokeStyle=g.color;ctx.lineWidth=g.width;ctx.shadowBlur=9;ctx.shadowColor=g.color;ctx.stroke(g.path)}
+ ctx.shadowBlur=0;
+ for(const color in coreGroups){ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.fill(coreGroups[color])}
+ ctx.shadowBlur=0;ctx.globalAlpha=1;
+ for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life--;let a=f.life/f.max;let radius=(1-a)*95+12;let g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,radius);g.addColorStop(0,'rgba(255,255,255,'+(a*.8)+')');g.addColorStop(.18,f.color+'88');g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha=a*.8;ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,radius,0,Math.PI*2);ctx.fill();if(f.life<=0)flashes.splice(i,1)}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ if(particles.length>1450)particles.splice(0,particles.length-1450);
+ raf=requestAnimationFrame(frame)
+}
+launch(.22);setTimeout(()=>launch(.5),450);setTimeout(()=>launch(.78),900);lastLaunch=performance.now();raf=requestAnimationFrame(frame);
+document.getElementById('party').onclick=()=>{launch(.2);setTimeout(()=>launch(.5),240);setTimeout(()=>launch(.8),480)};
+
+})();
+</script></body></html>
