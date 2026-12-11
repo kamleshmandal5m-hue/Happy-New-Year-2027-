@@ -1,0 +1,100 @@
+ opacity:.96!important;
+ background-image:
+ radial-gradient(1.3px 1.3px at 12% 17%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 27% 68%,#bfe5ff 98%,transparent),
+ radial-gradient(1.4px 1.4px at 78% 22%,#fff 98%,transparent),
+ radial-gradient(1px 1px at 89% 74%,#ffe7bc 98%,transparent),
+ radial-gradient(1px 1px at 51% 48%,#fff 98%,transparent),
+ radial-gradient(ellipse 70% 19% at 50% 25%,rgba(122,105,255,.20),transparent 70%),
+ radial-gradient(ellipse 52% 11% at 54% 27%,rgba(210,220,255,.12),transparent 70%),
+ radial-gradient(#fff 1px,transparent 1.8px),
+ radial-gradient(#a9d8ff 1px,transparent 2px)!important;
+ background-size:97px 113px,131px 149px,173px 181px,211px 197px,257px 239px,100% 100%,100% 100%,31px 31px,59px 59px!important;
+ background-position:0 0,21px 39px,45px 11px,9px 71px,64px 23px,0 0,0 0,0 0,19px 27px!important;
+}
+#galaxy-sky{position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:radial-gradient(ellipse 78% 24% at 50% 23%,rgba(97,93,200,.20),transparent 70%),
+ radial-gradient(ellipse 55% 13% at 49% 25%,rgba(195,183,255,.13),transparent 75%)!important}
+.rose-cluster{
+ background-image:url('./assets/roses-vip.png')!important;
+ background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;
+ filter:drop-shadow(0 5px 12px rgba(255,15,55,.45)) drop-shadow(0 0 9px rgba(255,190,90,.24))!important;
+}
+.rose-cluster.left{transform:rotate(-7deg)!important}
+.rose-cluster.right{transform:scaleX(-1) rotate(-7deg)!important}
+
+
+/* Final rose visibility + dimensional jewel-heart finish */
+.rose-cluster{
+  width:clamp(112px,31vw,148px)!important;
+  height:clamp(100px,28vw,128px)!important;
+  top:48%!important;
+  z-index:8!important;
+  background-size:100% 100%!important;
+  opacity:1!important;
+  filter:drop-shadow(0 8px 7px rgba(0,0,0,.72)) drop-shadow(0 0 10px rgba(255,45,83,.42))!important;
+}
+.rose-cluster.left{left:-13%!important;transform:rotate(-9deg)!important}
+.rose-cluster.right{right:-13%!important;transform:scaleX(-1) rotate(-9deg)!important}
+.photo-zone{isolation:isolate}
+.photo-frame{z-index:2}
+.rose-cluster{z-index:4!important}
+.heart-title:before{
+  inset:0 1%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 420'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='.2' y2='1'%3E%3Cstop stop-color='%23fffde0'/%3E%3Cstop offset='.12' stop-color='%23fff0a1'/%3E%3Cstop offset='.28' stop-color='%23e99a18'/%3E%3Cstop offset='.48' stop-color='%23fff2a8'/%3E%3Cstop offset='.68' stop-color='%23a85a08'/%3E%3Cstop offset='.84' stop-color='%23ffe58a'/%3E%3Cstop offset='1' stop-color='%23783b04'/%3E%3C/linearGradient%3E%3CradialGradient id='shine' cx='.28' cy='.12' r='.8'%3E%3Cstop stop-color='%23ffffff' stop-opacity='.62'/%3E%3Cstop offset='.35' stop-color='%23fff4c5' stop-opacity='.14'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='shadow' x='-30%25' y='-30%25' width='160%25' height='170%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M300 397 C238 345 26 220 26 111 C26 2 168 -34 300 99 C432 -34 574 2 574 111 C574 220 362 345 300 397Z' fill='%23000000' opacity='.7' filter='url(%23shadow)' transform='translate(0 9)'/%3E%3Cpath d='M300 390 C238 338 30 215 30 111 C30 8 168 -25 300 105 C432 -25 570 8 570 111 C570 215 362 338 300 390Z' fill='%23091a43' fill-opacity='.68' stroke='url(%23gold)' stroke-width='17'/%3E%3Cpath d='M300 374 C242 325 48 209 48 115 C48 27 174 0 300 124 C426 0 552 27 552 115 C552 209 358 325 300 374Z' fill='url(%23shine)' stroke='%23fff7ce' stroke-width='3'/%3E%3Cpath d='M300 374 C242 325 48 209 48 115 C48 27 174 0 300 124 C426 0 552 27 552 115 C552 209 358 325 300 374Z' fill='none' stroke='%23ffdf75' stroke-width='2' stroke-dasharray='2 11' opacity='.9'/%3E%3Cpath d='M70 108 C75 45 166 16 230 72' fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M370 70 C430 20 520 47 530 105' fill='none' stroke='%23fff5cf' stroke-opacity='.42' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  background-size:100% 100%!important;
+  filter:drop-shadow(0 5px 6px #000) drop-shadow(0 0 12px #ffc34b)!important;
+}
+.heart-title{filter:drop-shadow(0 7px 7px rgba(0,0,0,.55))}
+
+
+/* FINAL FIX: keep both full rose clusters visible beside the photo; clear the center */
+.photo-zone{position:relative!important;overflow:visible!important;isolation:isolate!important}
+.rose-cluster{
+  position:absolute!important;
+  top:29%!important;
+  width:clamp(108px,29vw,126px)!important;
+  height:clamp(96px,26vw,114px)!important;
+  background-image:url('./assets/roses-vip.png')!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:contain!important;
+  opacity:1!important;
+  z-index:3!important;
+  pointer-events:none!important;
+  filter:drop-shadow(0 7px 7px rgba(0,0,0,.82)) drop-shadow(0 0 8px rgba(255,65,100,.35))!important;
+}
+.rose-cluster.left{left:-53%!important;right:auto!important;transform:rotate(-8deg)!important}
+.rose-cluster.right{right:-53%!important;left:auto!important;transform:scaleX(-1) rotate(-8deg)!important}
+.photo-frame{position:relative!important;z-index:2!important}
+.heart-title:before{
+  background-size:100% 100%!important;
+  filter:drop-shadow(0 9px 9px rgba(0,0,0,.8)) drop-shadow(0 0 16px rgba(255,190,55,.48))!important;
+}
+.heart-title{isolation:isolate!important}
+@media(max-width:600px){
+ .rose-cluster{width:clamp(100px,28vw,116px)!important;height:clamp(90px,25vw,104px)!important;top:30%!important}
+ .rose-cluster.left{left:-52%!important}
+ .rose-cluster.right{right:-52%!important}
+}
+
+
+/* ROSE POSITION CORRECTION: keep floral PNG completely outside the circular portrait */
+.photo-zone{position:relative!important;overflow:visible!important}
+.rose-cluster{
+ position:absolute!important;
+ top:30%!important;
+ width:clamp(94px,25vw,112px)!important;
+ height:clamp(88px,23vw,104px)!important;
+ z-index:5!important;
+ background-image:url('./assets/roses-vip.png')!important;
+ background-size:contain!important;
+ background-repeat:no-repeat!important;
+ background-position:center!important;
+ pointer-events:none!important;
+}
+.rose-cluster.left{left:-76%!important;right:auto!important;transform:rotate(-8deg)!important}
+.rose-cluster.right{right:-76%!important;left:auto!important;transform:scaleX(-1) rotate(-8deg)!important}
+.photo-frame{position:relative!important;z-index:2!important}
+@media(max-width:600px){
+ .rose-cluster{width:clamp(90px,23vw,100px)!important;height:clamp(82px,21vw,92px)!important;top:32%!important}
