@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08052b"><title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,'Noto Sans Devanagari',sans-serif;color:#fff}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#3a0874 0,#120735 52%,#02051b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#ff69d4 1px,transparent 2px);background-size:29px 29px,51px 51px;background-position:0 0,15px 20px;opacity:.4}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1;display:grid;place-items:center;padding:10px 8px}
+.poster{position:relative;isolation:isolate;width:min(510px,100%);min-height:96vh;text-align:center;overflow:hidden;padding:10px 12px 14px;border:2px solid #ffce55;border-radius:18px;background:linear-gradient(180deg,#080625eF 0%,#18063bed 42%,#070524f5 100%);box-shadow:0 0 25px #ffb1ff66,inset 0 0 35px #df29b744}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 10% 28%,#f827c544,transparent 25%),radial-gradient(circle at 90% 32%,#ffb72b44,transparent 25%),radial-gradient(ellipse at 50% 75%,#ec1a8a44,transparent 40%)}
+.crown{font-size:42px;line-height:1;filter:drop-shadow(0 0 8px #ffd34e);margin:0 auto 2px}
+.top-ribbon{position:relative;width:94%;margin:0 auto;padding:8px 8px;background:linear-gradient(180deg,#ff3933,#a9001d);border:2px solid #ffcf57;border-radius:10px;box-shadow:0 5px 0 #67001d,0 0 18px #ff5252;font-size:clamp(19px,5vw,27px);font-weight:1000;text-shadow:1px 2px 2px #69001a}
+h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(32px,8vw,49px);line-height:1;margin:13px 0 0;color:#ffe47a;text-shadow:0 2px #f18a00,0 4px #a34b00,0 0 17px #ffbb2e}
+.year{font-family:Georgia,serif;font-size:clamp(82px,20vw,116px);font-weight:1000;line-height:.98;letter-spacing:2px;color:#ffe66c;-webkit-text-stroke:1px #fff2b0;text-shadow:0 3px #d77a00,0 6px #7c3200,0 0 22px #ffc83e}
+.sub-ribbon{display:inline-block;margin:5px auto 9px;padding:8px 14px;background:linear-gradient(90deg,#e91e8c,#8e1caa,#e91e8c);border:2px solid #ff9fe0;border-radius:18px;font-size:clamp(16px,4.5vw,22px);font-weight:1000;box-shadow:0 0 14px #ff4cc5}
+.photo-zone{position:relative;margin:3px auto 6px;width:190px;height:190px;display:grid;place-items:center}
+.photo-zone:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff36b,#ff8b21,#ff4fc3,#a86bff,#36dfff,#fff36b);box-shadow:0 0 17px #ffdb65,0 0 34px #f14bc7;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-frame{position:relative;width:174px;height:174px;border:5px solid #fff2a0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#ffb8df,#6e2d9e 75%);display:grid;place-items:center;color:#fff;text-shadow:0 2px 4px #390044}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:none}.photo-hint{font-size:13px;font-weight:1000;line-height:1.25;padding:8px;text-align:center;display:grid;place-items:center;width:100%;height:100%}
+.heart-left,.heart-right{position:absolute;top:46%;font-size:34px;filter:drop-shadow(0 0 8px #ff329d);z-index:2}.heart-left{left:3%}.heart-right{right:3%}
+.sides{position:absolute;top:52%;font-size:35px;line-height:1.4;filter:drop-shadow(0 0 8px #ff329d);z-index:-1}.sides.left{left:2%}.sides.right{right:2%}
+.namebox{width:min(92%,420px);margin:7px auto;padding:8px 10px;border:3px solid #ff8bd8;border-radius:18px;background:linear-gradient(90deg,#fff,#ffe5f7);box-shadow:0 0 14px #ff45b8}
+label{display:block;color:#6a145f;font-size:14px;font-weight:1000;margin:0 0 5px}
+input[type=text]{width:100%;padding:10px;border:2px solid #ff7acb;border-radius:12px;background:#fff;color:#321047;text-align:center;font-size:20px;font-weight:900;outline:none}
+.preview{color:#8b176e;font-size:14px;font-weight:900;margin-top:5px}
+.pick{background:linear-gradient(90deg,#8d2cff,#d91a9a);color:white;border:2px solid #ffb9e9;padding:9px 17px;border-radius:30px;font-size:14px;font-weight:1000;box-shadow:0 0 14px #d93eff;cursor:pointer}
+.clear{background:#fff;color:#7d126c;border:1px solid #ff9fe0;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer}
+.photo-actions{display:flex;justify-content:center;gap:8px;margin:4px auto 8px}
+.greeting{font-size:14px;line-height:1.4;font-weight:800;margin:6px auto 8px;color:#ffe7fa}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(96%,430px);margin:8px auto 9px}
+.unit{padding:6px 2px;border:2px solid #ffae39;border-radius:11px;background:linear-gradient(180deg,#210a16,#070711);box-shadow:0 0 10px #ff4b37}
+.num{font-size:clamp(25px,6vw,34px);font-weight:1000;color:#fff;text-shadow:0 0 9px #ffbb40}.unit small{display:block;font-size:13px;font-weight:900;color:#fff3d1}
+.invite{font-size:15px;font-weight:1000;color:#fff0a8;margin:8px auto 10px}
+.share{width:min(92%,420px);padding:12px 10px;border-radius:38px;border:3px solid #a7ffb7;background:linear-gradient(180deg,#10df55,#008b37);color:#fff;font-size:clamp(17px,4.5vw,22px);font-weight:1000;box-shadow:0 0 17px #19f76d;cursor:pointer;text-shadow:0 2px 2px #005622}
+.party{margin:8px auto 0;padding:7px 17px;border-radius:25px;background:#ffe56b;color:#6d174e;border:2px solid #fff;font-weight:1000;cursor:pointer}
+.roses{position:absolute;bottom:4px;font-size:clamp(32px,8vw,47px);line-height:1.15;filter:drop-shadow(0 0 7px #ff174f);z-index:-1}.roses.left{left:1px}.roses.right{right:1px}
+.footer{font-size:17px;font-weight:1000;color:#ffe36a;margin:10px auto 0;text-shadow:0 0 9px #ffb12b}
+@media(max-width:390px){.poster{padding:8px 8px 12px}.photo-zone{width:166px;height:166px}.photo-frame{width:150px;height:150px}.year{font-size:78px}.top-ribbon{font-size:18px}}
+
+/* polished poster finish */
+body{background:radial-gradient(ellipse at 50% 48%,#063c91 0%,#031b50 42%,#01091f 100%)}
+body:before{background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#69d9ff 1px,transparent 2px),radial-gradient(#ffd65c 1px,transparent 2px);background-size:31px 31px,47px 47px,83px 83px;background-position:0 0,15px 20px,33px 10px;opacity:.5}
+.poster{width:min(500px,100%);min-height:0;padding:8px 12px 13px;border:3px solid #ffd45e;border-radius:22px;background:linear-gradient(180deg,rgba(1,14,53,.97),rgba(4,25,76,.96) 55%,rgba(1,8,34,.98));box-shadow:0 0 25px #42bfff88,inset 0 0 32px #ffb52c33}
+.poster:before{background:radial-gradient(circle at 8% 24%,#ffb72b44,transparent 24%),radial-gradient(circle at 92% 26%,#e42bff44,transparent 24%),radial-gradient(ellipse at 50% 70%,#0b8aff55,transparent 42%)}
+.crown{font-size:48px;margin-bottom:-2px;filter:drop-shadow(0 0 11px #ffd84e)}
+.top-ribbon{width:92%;padding:8px 8px;border-radius:9px 9px 18px 18px;background:linear-gradient(180deg,#ff4740,#a5001b);border:2px solid #ffe07b;box-shadow:0 5px 0 #600014,0 0 20px #ff5b47;font-size:clamp(19px,5vw,26px);letter-spacing:.4px}
+h1{font-size:clamp(34px,8.5vw,48px);margin:11px 0 -1px;color:#fff2a2;text-shadow:0 2px #d88b00,0 4px #7d3900,0 0 18px #ffcc46}
+.year{font-size:clamp(88px,21vw,118px);line-height:.9;color:#ffe36a;-webkit-text-stroke:1px #fff4b7;text-shadow:0 3px #e88a00,0 7px #7a3500,0 0 24px #ffbd32}
+.sub-ribbon{margin:8px auto 8px;background:linear-gradient(90deg,#c20c74,#5c168d,#c20c74);border-color:#ffcf69;box-shadow:0 0 16px #ff4dc5}
+.photo-zone{width:176px;height:176px;margin:5px auto 7px}
+.photo-frame{width:160px;height:160px;border:5px solid #fff1a0;background:radial-gradient(circle,#2e9c2b,#07561f 80%)}
+.photo-zone:before{background:conic-gradient(#fff5a0,#ffb52b,#fff,#ffcf47,#e94cbb,#fff5a0);box-shadow:0 0 17px #ffdb65,0 0 32px #ffb52b}
+.namebox{width:min(90%,410px);margin:7px auto;padding:8px 10px;border:3px solid #ffca5c;background:linear-gradient(90deg,#fff,#fff0d9);box-shadow:0 0 15px #ffb52b}
+input[type=text]{border-color:#e9a32b;font-size:19px}
+.pick{background:linear-gradient(90deg,#0758c9,#a315ad);border-color:#ffe07b;box-shadow:0 0 13px #39baff}
+.count{gap:6px;margin:8px auto 8px}
+.unit{border-color:#ffcc53;box-shadow:0 0 11px #ff9d24;background:linear-gradient(180deg,#160b16,#030714)}
+.share{background:linear-gradient(180deg,#22e65d,#00852e);border-color:#c3ffc8;box-shadow:0 0 18px #27ff70}
+.footer{color:#ffe17a}
+.roses{filter:drop-shadow(0 0 8px #ff304d)}
+.greeting{color:#fff7d7;text-shadow:0 1px 4px #00143c}
+@media(max-width:390px){.poster{padding:7px 7px 11px}.photo-zone{width:160px;height:160px}.photo-frame{width:146px;height:146px}.year{font-size:78px}}
+
+/* compact mobile dashboard: fit the greeting on one screen */
+@media(max-width:600px){
+  main{padding:3px 4px}
+  .poster{width:100%;padding:4px 6px 6px;border-width:2px;border-radius:13px}
+  .crown{font-size:25px;line-height:.95;margin:0 auto}
+  .top-ribbon{width:94%;padding:4px 6px;font-size:14px;line-height:1.15}
+  h1{font-size:25px;line-height:1;margin:4px 0 0}
+  .year{font-size:clamp(55px,14vw,68px);line-height:.86}
+  .sub-ribbon{font-size:13px;padding:4px 9px;margin:4px auto}
+  .photo-zone{width:112px;height:112px;margin:3px auto 4px}
+  .photo-frame{width:100px;height:100px;border-width:4px}
+  .photo-hint{font-size:11px;line-height:1.2;padding:5px}
+  .heart-left,.heart-right{font-size:23px;top:39%}
+  .sides{font-size:22px;top:47%;line-height:1.15}
+  .photo-actions{margin:2px auto 3px;gap:5px}
+  .pick{font-size:11px;padding:5px 12px}
+  .clear{font-size:10px;padding:4px 8px}
+  .greeting{font-size:11px;line-height:1.22;margin:3px auto 4px}
+  .namebox{width:94%;margin:4px auto;padding:5px 7px;border-width:2px;border-radius:13px}
+  label{font-size:12px;margin-bottom:3px}
+  input[type=text]{font-size:16px;padding:7px;border-width:2px}
+  .preview{font-size:11px;margin-top:2px}
+  .count{gap:4px;margin:4px auto;width:96%}
+  .unit{padding:3px 1px;border-radius:8px;border-width:1.5px}
+  .num{font-size:23px;line-height:1.05}
+  .unit small{font-size:10px}
+  .invite{font-size:12px;margin:4px auto 5px}
+  .share{width:94%;font-size:17px;padding:8px 8px;border-width:2px}
+  .party{font-size:11px;margin:4px auto 0;padding:4px 12px}
+  .footer{font-size:12px;margin:3px auto 0}
+  .roses{font-size:25px;bottom:0}
+}
+@media(max-width:600px) and (max-height:850px){
+  .greeting{display:none}
+  .footer{display:none}
+  .sides{display:none}
+}
+
+/* midnight sky, moonlight and localized firework glow */
+body{background:radial-gradient(ellipse at 50% 18%,#122d50 0%,#071426 38%,#01040b 78%,#000 100%)}
+body:before{background-image:radial-gradient(#dcecff 1px,transparent 1.8px),radial-gradient(#9bcfff 1px,transparent 2px);background-size:37px 37px,61px 61px;background-position:0 0,19px 23px;opacity:.32}
+canvas{z-index:0}
+.moon{position:fixed;z-index:0;top:8vh;right:12vw;width:clamp(42px,9vw,76px);height:clamp(42px,9vw,76px);border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0%,#f4f7ff 42%,#cbdcf4 72%,#91a9c9 100%);box-shadow:0 0 18px 7px #c7e3ff66,0 0 65px 22px #9acbff2b}
+.moon:before,.moon:after{content:"";position:absolute;border-radius:50%;background:#aebed3;opacity:.23}
+.moon:before{width:18%;height:18%;left:28%;top:25%}.moon:after{width:12%;height:12%;right:24%;bottom:27%}
+#skyFlashes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky-flash{position:absolute;width:38vmin;height:38vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,color-mix(in srgb,var(--glow) 38%,transparent) 28%,transparent 72%);opacity:0;animation:skyGlow 1.55s ease-out forwards;mix-blend-mode:screen}
+@keyframes skyGlow{0%{opacity:.34}35%{opacity:.17}100%{opacity:0}}
+.poster{background:linear-gradient(180deg,rgba(1,8,24,.84),rgba(3,13,34,.82) 55%,rgba(0,5,18,.88));box-shadow:0 0 24px #70bfff44,inset 0 0 30px #9acfff18}
+
+
+/* fix fireworks visibility: keep particles above translucent poster background */
+body{isolation:isolate;background:radial-gradient(ellipse at 50% 18%,#102b4a 0%,#071426 38%,#01040b 78%,#000 100%)}
+body:before{z-index:-1}
+#skyFlashes{z-index:0}
+canvas#fx{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:99999!important;pointer-events:none!important;mix-blend-mode:screen}
+main{z-index:2}
+.poster{background:linear-gradient(180deg,rgba(1,8,24,.56),rgba(3,13,34,.50) 55%,rgba(0,5,18,.62));}
+
+
+/* Large colourful fireworks: broad burst, bright trails and glowing sparks */
+.firework-bloom{position:fixed!important;z-index:3!important;width:clamp(210px,58vw,330px);height:clamp(210px,58vw,330px);pointer-events:none;left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(.05);opacity:0;border-radius:50%;mix-blend-mode:screen;animation:fireworkBloom 3.8s ease-out infinite}
+.firework-bloom:before{content:"";position:absolute;inset:0;border-radius:50%;background:
+radial-gradient(circle at 50% 50%,#fff 0 1.4%,transparent 3%),
+radial-gradient(circle at 50% 5%,var(--c) 0 1.2%,transparent 2.3%),
+radial-gradient(circle at 75% 12%,#fff4c4 0 1%,transparent 2%),
+radial-gradient(circle at 93% 32%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 93% 68%,#fff 0 1%,transparent 2%),
+radial-gradient(circle at 75% 88%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 50% 95%,#fff4c4 0 1%,transparent 2%),
+radial-gradient(circle at 25% 88%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 7% 68%,#fff 0 1%,transparent 2%),
+radial-gradient(circle at 7% 32%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 25% 12%,#fff4c4 0 1%,transparent 2%),
+repeating-conic-gradient(from 0deg,var(--c) 0deg 1deg,transparent 1deg 5deg);
+-webkit-mask:radial-gradient(circle,transparent 0 7%,#000 13% 49%,transparent 68%);mask:radial-gradient(circle,transparent 0 7%,#000 13% 49%,transparent 68%);
+filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
+.firework-bloom:after{content:"";position:absolute;inset:45%;border-radius:50%;background:#fff;box-shadow:0 0 18px 10px var(--c),0 0 48px 24px var(--c)}
+@keyframes fireworkBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.04)}10%{opacity:1}48%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
+
+
+/* High-contrast Milky Way: bright diagonal galactic core, dust lanes and nebula */
+#galaxy-sky{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#244c9b 0%,#142b70 24%,#081638 55%,#010611 100%)}
+#galaxy-sky:before{content:"";position:absolute;width:190vw;height:86vh;left:-43vw;top:8vh;transform:rotate(-23deg);border-radius:50%;background:linear-gradient(90deg,transparent 0%,#354b9b66 10%,#758dffcc 25%,#c5d6ff 38%,#fff9ed 47%,#f6e9ff 51%,#c4baff 57%,#777feeff 69%,#a43de088 78%,transparent 100%);filter:blur(13px);box-shadow:0 0 110px 38px #8caaff77}
+#galaxy-sky:after{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse at 17% 25%,#d32cff99 0%,transparent 27%),radial-gradient(ellipse at 82% 35%,#147dffbb 0%,transparent 30%),radial-gradient(ellipse at 65% 80%,#a12bdf88 0%,transparent 28%),radial-gradient(ellipse at 35% 72%,#16b9e899 0%,transparent 28%),radial-gradient(#fff 1.3px,transparent 2px),radial-gradient(#b9d9ff 1.2px,transparent 2px),radial-gradient(#ffd9ff 1.2px,transparent 2px);background-size:auto,auto,auto,auto,39px 39px,67px 67px,103px 103px;background-position:center,center,center,center,3px 8px,24px 37px,60px 19px;opacity:1;animation:galaxyPulse 4s ease-in-out infinite alternate}
+@keyframes galaxyPulse{from{filter:brightness(1.05) saturate(1.1)}to{filter:brightness(1.7) saturate(1.45)}}
+#galaxy-sky .meteor{position:absolute;left:-18%;top:var(--top);width:clamp(90px,22vw,190px);height:2px;transform:rotate(-28deg);background:linear-gradient(90deg,transparent,#fff,#9deaff,transparent);box-shadow:0 0 8px #8bdfff,0 0 18px #fff;opacity:0;animation:meteorFly var(--speed) linear infinite;animation-delay:var(--delay)}
+@keyframes meteorFly{0%{left:-22%;opacity:0}8%{opacity:1}65%{opacity:.8}100%{left:125%;opacity:0}}
+#galaxy-pops{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.galaxy-pop{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--spark),0 0 25px 8px var(--spark);opacity:0;animation:starTwinkle var(--dur) ease-in-out infinite;animation-delay:var(--delay)}
+.galaxy-pop:nth-child(1){left:12%;top:19%;--spark:#a9eaff;--dur:2.1s;--delay:-.7s}.galaxy-pop:nth-child(2){left:78%;top:15%;--spark:#ffd6fa;--dur:2.8s;--delay:-1.8s}.galaxy-pop:nth-child(3){left:31%;top:64%;--spark:#fff0a8;--dur:1.9s;--delay:-.4s}.galaxy-pop:nth-child(4){left:88%;top:71%;--spark:#8edfff;--dur:2.5s;--delay:-1.2s}.galaxy-pop:nth-child(5){left:56%;top:28%;--spark:#d7b6ff;--dur:3s;--delay:-2s}.galaxy-pop:nth-child(6){left:7%;top:82%;--spark:#ffe1a8;--dur:2.2s;--delay:-1s}
+@keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(.65)}50%{opacity:1;transform:scale(1.9)}}
+/* Small automatic fireworks across the whole sky */
+.sky-mini-burst{position:fixed;z-index:2;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;pointer-events:none;opacity:0;animation:miniBurst 1.8s ease-out forwards}
+.sky-mini-burst:before{content:"";position:absolute;inset:-43px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--burst) 0deg 1.3deg,transparent 1.3deg 15deg);mask:radial-gradient(circle,transparent 0 8%,#000 13% 48%,transparent 67%);filter:drop-shadow(0 0 4px var(--burst))}
+.sky-mini-burst:after{content:"";position:absolute;inset:-2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 4px var(--burst),0 0 23px 8px var(--burst)}
+@keyframes miniBurst{0%{opacity:0;transform:scale(.08)}15%{opacity:1}60%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+/* Balloon + detailed illustrated monkey hanging onto the real-looking cord */
+.balloon-trip{position:fixed;z-index:4;bottom:-175px;width:88px;height:170px;pointer-events:none;text-align:center;opacity:0;will-change:transform,bottom,left,right;filter:drop-shadow(0 0 8px #ffe18a)}
+.balloon-trip.left-trip{left:7%;animation:monkeyBalloonLeft 22s linear infinite}
+.balloon-trip.right-trip{right:7%;animation:monkeyBalloonRight 22s linear infinite;animation-delay:-11s}
+.balloon-art{display:block;width:66px;height:86px;margin:0 auto -2px;filter:drop-shadow(0 0 12px #ff75c9)}
+.balloon-cord{display:block;width:2px;height:31px;margin:0 auto;background:linear-gradient(90deg,#8c6c42,#fff1c7,#9d7446);box-shadow:0 0 5px #fff}
+.monkey-art{display:block;width:76px;height:76px;margin:-2px auto 0;filter:drop-shadow(0 2px 5px #000)}
+@keyframes monkeyBalloonLeft{0%{bottom:-175px;left:7%;opacity:0;transform:rotate(-4deg)}5%{opacity:1}43%{bottom:108vh;left:13%;opacity:1;transform:rotate(4deg)}49%{bottom:112vh;left:13%;opacity:0}50%,100%{bottom:-175px;left:7%;opacity:0}}
+@keyframes monkeyBalloonRight{0%{bottom:-175px;right:7%;opacity:0;transform:rotate(4deg)}5%{opacity:1}43%{bottom:108vh;right:13%;opacity:1;transform:rotate(-4deg)}49%{bottom:112vh;right:13%;opacity:0}50%,100%{bottom:-175px;right:7%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.balloon-trip{animation:none!important;display:none}}
+
+/* Full-screen high-visibility canvas fireworks */
+canvas#fx{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:2147483647!important;pointer-events:none!important;mix-blend-mode:normal!important;filter:saturate(1.65) contrast(1.12)!important;isolation:isolate!important}
+#fireworksLayer{display:none!important}
+
+/* Design 2: neon heart, roses and vivid pink-purple New Year theme */
+.poster{
+  width:min(500px,100%);
+  border:3px solid #ff72e5;
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(113,30,211,.42),transparent 48%),
+    radial-gradient(ellipse at 50% 75%,rgba(242,26,164,.24),transparent 48%),
+    linear-gradient(180deg,rgba(2,9,44,.82),rgba(7,13,65,.82) 55%,rgba(3,7,38,.9));
+  box-shadow:0 0 18px #ff4bdc,0 0 42px #8c3cff88,inset 0 0 35px #ff4cdb33;
+}
+.poster:before{
+  background:
+    radial-gradient(circle at 8% 28%,#ff35d044,transparent 25%),
+    radial-gradient(circle at 92% 30%,#347dff55,transparent 25%),
+    radial-gradient(ellipse at 50% 70%,#e51bba44,transparent 42%);
+}
+.crown{filter:drop-shadow(0 0 12px #ffd95c)}
+.top-ribbon{
+  background:linear-gradient(90deg,#8d0b89,#e51d9b,#8d0b89);
+  border-color:#ffb5ed;box-shadow:0 0 18px #ff39d6,0 4px 0 #4b0758;
+}
+h1{color:#fff;text-shadow:0 0 9px #fff,0 0 22px #a9c8ff}
+.year{
+  color:#ff8cff;-webkit-text-stroke:1px #ffe2ff;
+  text-shadow:0 0 5px #fff,0 0 14px #ff40ef,0 0 30px #b000ff,0 5px #5c0c93;
+}
+.sub-ribbon{
+  background:linear-gradient(90deg,#9d0e9b,#e21ca9,#9d0e9b);
+  border-color:#ffc0f0;box-shadow:0 0 18px #ff35d8;
+}
+.photo-zone{width:190px;height:190px}
+.photo-zone:before{
+  background:conic-gradient(#fff,#ff77e8,#b65cff,#fff0a6,#ff42c8,#fff);
+  box-shadow:0 0 18px #ff52dc,0 0 38px #b22aff;
+}
+.photo-zone:after{
+  content:"🌹 🌹";position:absolute;z-index:3;bottom:-12px;left:50%;
+  transform:translateX(-50%);font-size:25px;white-space:nowrap;
+  filter:drop-shadow(0 0 7px #ff2c99);
+}
+.photo-frame{
+  width:174px;height:174px;border:5px solid #fff;
+  background:linear-gradient(145deg,#fff,#e9ddff);
+  color:#16102d;text-shadow:none;box-shadow:inset 0 0 18px #b69bff;
+}
+.photo-hint{color:#17102e;text-shadow:none;font-size:15px;font-weight:1000}
+.pick{
+  background:linear-gradient(90deg,#c000c9,#ff29b7);
+  border:2px solid #ffd4f4;box-shadow:0 0 18px #ff36d5;
+}
+.namebox{border-color:#ff8be5;box-shadow:0 0 16px #d83cff}
+.share{
+  background:linear-gradient(180deg,#297dff,#0646d6);
+  border-color:#c9eaff;box-shadow:0 0 19px #278bff;
+}
+.invite{color:#ffe7ff;text-shadow:0 0 8px #ff49df}
+.heart-left,.heart-right,.sides{filter:drop-shadow(0 0 10px #ff32d2)}
+.roses{filter:drop-shadow(0 0 10px #ff2b9d)}
+.footer{color:#ffdcff;text-shadow:0 0 10px #ff39db}
+@media(max-width:600px){
+ .photo-zone{width:116px;height:116px}
+ .photo-frame{width:104px;height:104px}
+ .photo-hint{font-size:11px}
+ .photo-zone:after{font-size:17px;bottom:-8px}
+}
+
+
+.reward-stats{width:92%;max-width:440px;margin:14px auto 12px;padding:10px 8px;display:grid;grid-template-columns:1fr 1fr;gap:9px;position:relative;z-index:3;border:2px solid #ffcf42;border-radius:18px;background:linear-gradient(110deg,#160039,#33004d 48%,#160039);box-shadow:0 0 9px #ffcf42,0 0 20px #f0a3ff,inset 0 0 14px #a600ff66}
+.reward-card{text-align:center;padding:8px 4px;border:1px solid #ff65e9;border-radius:12px;background:linear-gradient(145deg,#120025,#240044);box-shadow:inset 0 0 10px #ff3dd455}
+.reward-icon{font-size:23px;line-height:1.1}.reward-label{font-weight:900;color:#fff;font-size:clamp(13px,3.6vw,17px);text-shadow:0 0 7px #ff5de5;margin:4px 0}
+.reward-value{font-size:clamp(19px,5.3vw,25px);font-weight:1000;color:#ffe52e;text-shadow:0 0 8px #ffb000,0 0 14px #ff7b00}
+.reward-note{display:none!important}
+
+
+/* Design 2 exact poster-inspired look: heart headline, fireworks sky, roses and bright buttons */
+body{background:radial-gradient(ellipse at 50% 26%,#092e78 0%,#06194c 48%,#02091d 100%)!important}
+body:before{background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#8edfff 1px,transparent 2px),radial-gradient(#ffd86b 1px,transparent 2px)!important;background-size:27px 27px,43px 43px,71px 71px!important;opacity:.58!important}
+.poster{width:min(500px,100%);min-height:0;padding:8px 10px 14px;border:3px solid #f8fbff;border-radius:0;background:linear-gradient(180deg,rgba(2,13,48,.35) 0%,rgba(4,23,71,.3) 62%,rgba(7,49,17,.72) 78%,rgba(4,48,12,.9) 100%);box-shadow:0 0 18px #6adfff88,inset 0 0 35px #f4a8ff22;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 22%,#1445a477,transparent 48%),linear-gradient(180deg,transparent 0 72%,#2b8c1b66 81%,#06370cbb 100%)}
+.crown{display:none}
+.top-ribbon{display:none}
+h1{font-family:"Brush Script MT", "Segoe Script", cursive;font-style:italic;font-size:clamp(44px,12vw,68px);line-height:.9;margin:16px 0 -2px;color:#f7fbff;text-shadow:0 2px 2px #17234d,0 0 12px #9bcfff,0 0 22px #fff;position:relative;z-index:1}
+.year{font-family:Georgia,serif;font-size:clamp(94px,24vw,136px);line-height:.86;letter-spacing:1px;color:#ff38e8;-webkit-text-stroke:2px #ffd9ff;text-shadow:0 3px #7a168f,0 7px #3c075b,0 0 12px #ff42f4,0 0 28px #ff20e7;position:relative;z-index:1}
+.sub-ribbon{margin:9px auto 8px;background:linear-gradient(90deg,#9c075b,#4d0b8c,#9c075b);border:2px solid #ffce66;box-shadow:0 0 18px #ff47d7}
+.photo-zone{width:178px;height:178px;margin:10px auto 8px}
+.photo-zone:before{background:conic-gradient(#fff,#ffb4ff,#d900ff,#fff,#ffcf49,#fff);box-shadow:0 0 14px #ff35ec,0 0 30px #d000ff}
+.photo-frame{width:160px;height:160px;border:5px solid #fff;background:#f5f5ff;color:#090c26;text-shadow:none;box-shadow:inset 0 0 15px #a9baff}
+.photo-hint{color:#080d28;text-shadow:none;font-size:clamp(17px,5vw,25px);font-weight:1000;line-height:1.08}
+.photo-zone:after{content:"🌹 🌹";position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:28px;white-space:nowrap;filter:drop-shadow(0 0 7px #ff345e)}
+.photo-actions{margin:9px auto 8px}
+.pick{width:min(92%,420px);padding:13px 12px;border-radius:40px;background:linear-gradient(180deg,#ff20d4,#b600a9);border:3px solid #ffd8ff;box-shadow:0 0 14px #ff21df,0 0 27px #ff21df77;font-size:clamp(17px,4.5vw,22px)}
+.clear{background:#fff;color:#8b006b}
+.share{width:min(96%,440px);padding:13px 12px;border-radius:42px;background:linear-gradient(180deg,#1685ff,#0038d8);border:3px solid #ffe36a;box-shadow:0 0 14px #28a4ff,0 0 26px #1477ff88;text-shadow:0 2px 3px #001b67;font-size:clamp(17px,4.5vw,22px)}
+.share:after{content:"  💰";font-size:1.15em}
+.namebox{border:2px solid #ff76e8;background:linear-gradient(90deg,#fff,#f5eaff);box-shadow:0 0 15px #e82bff}
+input[type=text]{border-color:#db37d8}
+.count,.invite{display:none!important}
+.party{background:linear-gradient(90deg,#f5d75a,#ff9c19);border:2px solid #fff;font-size:13px}
+.reward-stats{margin:12px auto 4px;border-color:#ffd45c;background:linear-gradient(90deg,#12002d,#30005a,#12002d);box-shadow:0 0 15px #ff3bdc,0 0 20px #ffb62e66}
+.reward-card{background:linear-gradient(145deg,#10002c,#270044);border-color:#ff65e9}
+.reward-value{color:#ffe62c}
+.footer{display:none}
+.roses{display:none}
+.greeting{color:#fff;text-shadow:0 1px 4px #00143c}
+@media(max-width:600px){
+ main{padding:0 3px}
+ .poster{width:100%;padding:7px 7px 10px;border-radius:0}
+ h1{font-size:clamp(46px,13vw,64px);margin:12px 0 0}
+ .year{font-size:clamp(100px,26vw,126px)}
+ .sub-ribbon{font-size:14px;padding:5px 10px;margin:8px auto}
+ .photo-zone{width:160px;height:160px;margin:10px auto 8px}
+ .photo-frame{width:145px;height:145px}
+ .photo-hint{font-size:20px}
+ .photo-actions{margin:9px auto 7px}
+ .pick{font-size:18px;padding:11px 8px}
+ .share{font-size:18px;padding:12px 8px}
+ .namebox{margin:8px auto;padding:6px}
+ .party{margin:7px auto 0}
+}
+
+
+/* Reference-matched Design 2: gold heart headline, fireworks, roses, grass and vivid controls */
+body{background:radial-gradient(ellipse at 50% 35%,#0758a7 0%,#06245e 45%,#020a28 100%)!important}
+body:before{opacity:.7!important;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#69dfff 1px,transparent 2px),radial-gradient(#ffd86a 1px,transparent 2px)!important;background-size:27px 27px,43px 43px,67px 67px!important}
+.poster{width:min(500px,100%);min-height:0;padding:8px 10px 14px;border:3px solid #e9f7ff;border-radius:4px;background:linear-gradient(180deg,rgba(2,15,55,.48) 0%,rgba(5,27,78,.38) 67%,rgba(19,95,19,.55) 82%,rgba(3,64,10,.86) 100%);box-shadow:0 0 18px #72caff88,inset 0 0 30px #8fcaff22;overflow:hidden}
+.poster:before{inset:0;background:radial-gradient(ellipse at 50% 25%,#1759ad66,transparent 54%),radial-gradient(ellipse at 12% 80%,#ff4c9d22,transparent 30%),radial-gradient(ellipse at 88% 78%,#ff4c9d22,transparent 30%),linear-gradient(180deg,transparent 0 70%,#48a82b55 78%,#064b12cc 100%)}
+.crown{display:none!important}
+.top-ribbon{display:none!important}
+.heart-title{position:relative;isolation:isolate;margin:2px auto 8px;padding:27px 6px 13px;width:100%;max-width:470px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.heart-title:before{content:"";position:absolute;z-index:-1;inset:3px 3px 0;background-repeat:no-repeat;background-position:center;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 300'%3E%3Cpath d='M230 282 C190 250 25 153 25 82 C25 4 128 -15 230 82 C332 -15 435 4 435 82 C435 153 270 250 230 282Z' fill='%23051b4a' fill-opacity='.18' stroke='%23ffb92e' stroke-width='6'/%3E%3Cpath d='M230 273 C187 240 36 151 36 84 C36 18 129 0 230 94 C331 0 424 18 424 84 C424 151 273 240 230 273Z' fill='none' stroke='%23fff2a5' stroke-width='2' stroke-dasharray='2 7'/%3E%3C/svg%3E");filter:drop-shadow(0 0 7px #ffb52d) drop-shadow(0 0 17px #ff8a17)}
