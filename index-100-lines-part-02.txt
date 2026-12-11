@@ -1,0 +1,100 @@
+}
+
+/* midnight sky, moonlight and localized firework glow */
+body{background:radial-gradient(ellipse at 50% 18%,#122d50 0%,#071426 38%,#01040b 78%,#000 100%)}
+body:before{background-image:radial-gradient(#dcecff 1px,transparent 1.8px),radial-gradient(#9bcfff 1px,transparent 2px);background-size:37px 37px,61px 61px;background-position:0 0,19px 23px;opacity:.32}
+canvas{z-index:0}
+.moon{position:fixed;z-index:0;top:8vh;right:12vw;width:clamp(42px,9vw,76px);height:clamp(42px,9vw,76px);border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0%,#f4f7ff 42%,#cbdcf4 72%,#91a9c9 100%);box-shadow:0 0 18px 7px #c7e3ff66,0 0 65px 22px #9acbff2b}
+.moon:before,.moon:after{content:"";position:absolute;border-radius:50%;background:#aebed3;opacity:.23}
+.moon:before{width:18%;height:18%;left:28%;top:25%}.moon:after{width:12%;height:12%;right:24%;bottom:27%}
+#skyFlashes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky-flash{position:absolute;width:38vmin;height:38vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,color-mix(in srgb,var(--glow) 38%,transparent) 28%,transparent 72%);opacity:0;animation:skyGlow 1.55s ease-out forwards;mix-blend-mode:screen}
+@keyframes skyGlow{0%{opacity:.34}35%{opacity:.17}100%{opacity:0}}
+.poster{background:linear-gradient(180deg,rgba(1,8,24,.84),rgba(3,13,34,.82) 55%,rgba(0,5,18,.88));box-shadow:0 0 24px #70bfff44,inset 0 0 30px #9acfff18}
+
+
+/* fix fireworks visibility: keep particles above translucent poster background */
+body{isolation:isolate;background:radial-gradient(ellipse at 50% 18%,#102b4a 0%,#071426 38%,#01040b 78%,#000 100%)}
+body:before{z-index:-1}
+#skyFlashes{z-index:0}
+canvas#fx{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:99999!important;pointer-events:none!important;mix-blend-mode:screen}
+main{z-index:2}
+.poster{background:linear-gradient(180deg,rgba(1,8,24,.56),rgba(3,13,34,.50) 55%,rgba(0,5,18,.62));}
+
+
+/* Large colourful fireworks: broad burst, bright trails and glowing sparks */
+.firework-bloom{position:fixed!important;z-index:3!important;width:clamp(210px,58vw,330px);height:clamp(210px,58vw,330px);pointer-events:none;left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(.05);opacity:0;border-radius:50%;mix-blend-mode:screen;animation:fireworkBloom 3.8s ease-out infinite}
+.firework-bloom:before{content:"";position:absolute;inset:0;border-radius:50%;background:
+radial-gradient(circle at 50% 50%,#fff 0 1.4%,transparent 3%),
+radial-gradient(circle at 50% 5%,var(--c) 0 1.2%,transparent 2.3%),
+radial-gradient(circle at 75% 12%,#fff4c4 0 1%,transparent 2%),
+radial-gradient(circle at 93% 32%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 93% 68%,#fff 0 1%,transparent 2%),
+radial-gradient(circle at 75% 88%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 50% 95%,#fff4c4 0 1%,transparent 2%),
+radial-gradient(circle at 25% 88%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 7% 68%,#fff 0 1%,transparent 2%),
+radial-gradient(circle at 7% 32%,var(--c) 0 1.3%,transparent 2.4%),
+radial-gradient(circle at 25% 12%,#fff4c4 0 1%,transparent 2%),
+repeating-conic-gradient(from 0deg,var(--c) 0deg 1deg,transparent 1deg 5deg);
+-webkit-mask:radial-gradient(circle,transparent 0 7%,#000 13% 49%,transparent 68%);mask:radial-gradient(circle,transparent 0 7%,#000 13% 49%,transparent 68%);
+filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 18px var(--c))}
+.firework-bloom:after{content:"";position:absolute;inset:45%;border-radius:50%;background:#fff;box-shadow:0 0 18px 10px var(--c),0 0 48px 24px var(--c)}
+@keyframes fireworkBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.04)}10%{opacity:1}48%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
+
+
+/* High-contrast Milky Way: bright diagonal galactic core, dust lanes and nebula */
+#galaxy-sky{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#244c9b 0%,#142b70 24%,#081638 55%,#010611 100%)}
+#galaxy-sky:before{content:"";position:absolute;width:190vw;height:86vh;left:-43vw;top:8vh;transform:rotate(-23deg);border-radius:50%;background:linear-gradient(90deg,transparent 0%,#354b9b66 10%,#758dffcc 25%,#c5d6ff 38%,#fff9ed 47%,#f6e9ff 51%,#c4baff 57%,#777feeff 69%,#a43de088 78%,transparent 100%);filter:blur(13px);box-shadow:0 0 110px 38px #8caaff77}
+#galaxy-sky:after{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse at 17% 25%,#d32cff99 0%,transparent 27%),radial-gradient(ellipse at 82% 35%,#147dffbb 0%,transparent 30%),radial-gradient(ellipse at 65% 80%,#a12bdf88 0%,transparent 28%),radial-gradient(ellipse at 35% 72%,#16b9e899 0%,transparent 28%),radial-gradient(#fff 1.3px,transparent 2px),radial-gradient(#b9d9ff 1.2px,transparent 2px),radial-gradient(#ffd9ff 1.2px,transparent 2px);background-size:auto,auto,auto,auto,39px 39px,67px 67px,103px 103px;background-position:center,center,center,center,3px 8px,24px 37px,60px 19px;opacity:1;animation:galaxyPulse 4s ease-in-out infinite alternate}
+@keyframes galaxyPulse{from{filter:brightness(1.05) saturate(1.1)}to{filter:brightness(1.7) saturate(1.45)}}
+#galaxy-sky .meteor{position:absolute;left:-18%;top:var(--top);width:clamp(90px,22vw,190px);height:2px;transform:rotate(-28deg);background:linear-gradient(90deg,transparent,#fff,#9deaff,transparent);box-shadow:0 0 8px #8bdfff,0 0 18px #fff;opacity:0;animation:meteorFly var(--speed) linear infinite;animation-delay:var(--delay)}
+@keyframes meteorFly{0%{left:-22%;opacity:0}8%{opacity:1}65%{opacity:.8}100%{left:125%;opacity:0}}
+#galaxy-pops{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.galaxy-pop{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--spark),0 0 25px 8px var(--spark);opacity:0;animation:starTwinkle var(--dur) ease-in-out infinite;animation-delay:var(--delay)}
+.galaxy-pop:nth-child(1){left:12%;top:19%;--spark:#a9eaff;--dur:2.1s;--delay:-.7s}.galaxy-pop:nth-child(2){left:78%;top:15%;--spark:#ffd6fa;--dur:2.8s;--delay:-1.8s}.galaxy-pop:nth-child(3){left:31%;top:64%;--spark:#fff0a8;--dur:1.9s;--delay:-.4s}.galaxy-pop:nth-child(4){left:88%;top:71%;--spark:#8edfff;--dur:2.5s;--delay:-1.2s}.galaxy-pop:nth-child(5){left:56%;top:28%;--spark:#d7b6ff;--dur:3s;--delay:-2s}.galaxy-pop:nth-child(6){left:7%;top:82%;--spark:#ffe1a8;--dur:2.2s;--delay:-1s}
+@keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(.65)}50%{opacity:1;transform:scale(1.9)}}
+/* Small automatic fireworks across the whole sky */
+.sky-mini-burst{position:fixed;z-index:2;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;pointer-events:none;opacity:0;animation:miniBurst 1.8s ease-out forwards}
+.sky-mini-burst:before{content:"";position:absolute;inset:-43px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--burst) 0deg 1.3deg,transparent 1.3deg 15deg);mask:radial-gradient(circle,transparent 0 8%,#000 13% 48%,transparent 67%);filter:drop-shadow(0 0 4px var(--burst))}
+.sky-mini-burst:after{content:"";position:absolute;inset:-2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 4px var(--burst),0 0 23px 8px var(--burst)}
+@keyframes miniBurst{0%{opacity:0;transform:scale(.08)}15%{opacity:1}60%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+/* Balloon + detailed illustrated monkey hanging onto the real-looking cord */
+.balloon-trip{position:fixed;z-index:4;bottom:-175px;width:88px;height:170px;pointer-events:none;text-align:center;opacity:0;will-change:transform,bottom,left,right;filter:drop-shadow(0 0 8px #ffe18a)}
+.balloon-trip.left-trip{left:7%;animation:monkeyBalloonLeft 22s linear infinite}
+.balloon-trip.right-trip{right:7%;animation:monkeyBalloonRight 22s linear infinite;animation-delay:-11s}
+.balloon-art{display:block;width:66px;height:86px;margin:0 auto -2px;filter:drop-shadow(0 0 12px #ff75c9)}
+.balloon-cord{display:block;width:2px;height:31px;margin:0 auto;background:linear-gradient(90deg,#8c6c42,#fff1c7,#9d7446);box-shadow:0 0 5px #fff}
+.monkey-art{display:block;width:76px;height:76px;margin:-2px auto 0;filter:drop-shadow(0 2px 5px #000)}
+@keyframes monkeyBalloonLeft{0%{bottom:-175px;left:7%;opacity:0;transform:rotate(-4deg)}5%{opacity:1}43%{bottom:108vh;left:13%;opacity:1;transform:rotate(4deg)}49%{bottom:112vh;left:13%;opacity:0}50%,100%{bottom:-175px;left:7%;opacity:0}}
+@keyframes monkeyBalloonRight{0%{bottom:-175px;right:7%;opacity:0;transform:rotate(4deg)}5%{opacity:1}43%{bottom:108vh;right:13%;opacity:1;transform:rotate(-4deg)}49%{bottom:112vh;right:13%;opacity:0}50%,100%{bottom:-175px;right:7%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.balloon-trip{animation:none!important;display:none}}
+
+/* Full-screen high-visibility canvas fireworks */
+canvas#fx{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:2147483647!important;pointer-events:none!important;mix-blend-mode:normal!important;filter:saturate(1.65) contrast(1.12)!important;isolation:isolate!important}
+#fireworksLayer{display:none!important}
+
+/* Design 2: neon heart, roses and vivid pink-purple New Year theme */
+.poster{
+  width:min(500px,100%);
+  border:3px solid #ff72e5;
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(113,30,211,.42),transparent 48%),
+    radial-gradient(ellipse at 50% 75%,rgba(242,26,164,.24),transparent 48%),
+    linear-gradient(180deg,rgba(2,9,44,.82),rgba(7,13,65,.82) 55%,rgba(3,7,38,.9));
+  box-shadow:0 0 18px #ff4bdc,0 0 42px #8c3cff88,inset 0 0 35px #ff4cdb33;
+}
+.poster:before{
+  background:
+    radial-gradient(circle at 8% 28%,#ff35d044,transparent 25%),
+    radial-gradient(circle at 92% 30%,#347dff55,transparent 25%),
+    radial-gradient(ellipse at 50% 70%,#e51bba44,transparent 42%);
+}
+.crown{filter:drop-shadow(0 0 12px #ffd95c)}
+.top-ribbon{
+  background:linear-gradient(90deg,#8d0b89,#e51d9b,#8d0b89);
+  border-color:#ffb5ed;box-shadow:0 0 18px #ff39d6,0 4px 0 #4b0758;
+}
+h1{color:#fff;text-shadow:0 0 9px #fff,0 0 22px #a9c8ff}
+.year{
