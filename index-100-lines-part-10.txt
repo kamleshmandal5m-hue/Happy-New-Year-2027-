@@ -1,0 +1,18 @@
+  g.path.moveTo(p.px,p.py);g.path.lineTo(p.x,p.y);g.width=Math.max(g.width,p.size*1.35);
+  let c=coreGroups[p.color];if(!c)c=coreGroups[p.color]=new Path2D();c.moveTo(p.x+p.size*.45,p.y);c.arc(p.x,p.y,p.size*.45,0,Math.PI*2);
+ }
+ ctx.lineCap='round';
+ for(const key in glowGroups){const g=glowGroups[key];ctx.globalAlpha=g.alpha;ctx.strokeStyle=g.color;ctx.lineWidth=g.width;ctx.shadowBlur=9;ctx.shadowColor=g.color;ctx.stroke(g.path)}
+ ctx.shadowBlur=0;
+ for(const color in coreGroups){ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.fill(coreGroups[color])}
+ ctx.shadowBlur=0;ctx.globalAlpha=1;
+ for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life--;let a=f.life/f.max;let radius=(1-a)*95+12;let g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,radius);g.addColorStop(0,'rgba(255,255,255,'+(a*.8)+')');g.addColorStop(.18,f.color+'88');g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha=a*.8;ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,radius,0,Math.PI*2);ctx.fill();if(f.life<=0)flashes.splice(i,1)}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ if(particles.length>1450)particles.splice(0,particles.length-1450);
+ raf=requestAnimationFrame(frame)
+}
+launch(.22);setTimeout(()=>launch(.5),450);setTimeout(()=>launch(.78),900);lastLaunch=performance.now();raf=requestAnimationFrame(frame);
+document.getElementById('party').onclick=()=>{launch(.2);setTimeout(()=>launch(.5),240);setTimeout(()=>launch(.8),480)};
+
+})();
+</script></body></html>
