@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08052b"><title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,'Noto Sans Devanagari',sans-serif;color:#fff}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#3a0874 0,#120735 52%,#02051b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#ff69d4 1px,transparent 2px);background-size:29px 29px,51px 51px;background-position:0 0,15px 20px;opacity:.4}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1;display:grid;place-items:center;padding:10px 8px}
+.poster{position:relative;isolation:isolate;width:min(510px,100%);min-height:96vh;text-align:center;overflow:hidden;padding:10px 12px 14px;border:2px solid #ffce55;border-radius:18px;background:linear-gradient(180deg,#080625eF 0%,#18063bed 42%,#070524f5 100%);box-shadow:0 0 25px #ffb1ff66,inset 0 0 35px #df29b744}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 10% 28%,#f827c544,transparent 25%),radial-gradient(circle at 90% 32%,#ffb72b44,transparent 25%),radial-gradient(ellipse at 50% 75%,#ec1a8a44,transparent 40%)}
+.crown{font-size:42px;line-height:1;filter:drop-shadow(0 0 8px #ffd34e);margin:0 auto 2px}
+.top-ribbon{position:relative;width:94%;margin:0 auto;padding:8px 8px;background:linear-gradient(180deg,#ff3933,#a9001d);border:2px solid #ffcf57;border-radius:10px;box-shadow:0 5px 0 #67001d,0 0 18px #ff5252;font-size:clamp(19px,5vw,27px);font-weight:1000;text-shadow:1px 2px 2px #69001a}
+h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(32px,8vw,49px);line-height:1;margin:13px 0 0;color:#ffe47a;text-shadow:0 2px #f18a00,0 4px #a34b00,0 0 17px #ffbb2e}
+.year{font-family:Georgia,serif;font-size:clamp(82px,20vw,116px);font-weight:1000;line-height:.98;letter-spacing:2px;color:#ffe66c;-webkit-text-stroke:1px #fff2b0;text-shadow:0 3px #d77a00,0 6px #7c3200,0 0 22px #ffc83e}
+.sub-ribbon{display:inline-block;margin:5px auto 9px;padding:8px 14px;background:linear-gradient(90deg,#e91e8c,#8e1caa,#e91e8c);border:2px solid #ff9fe0;border-radius:18px;font-size:clamp(16px,4.5vw,22px);font-weight:1000;box-shadow:0 0 14px #ff4cc5}
+.photo-zone{position:relative;margin:3px auto 6px;width:190px;height:190px;display:grid;place-items:center}
+.photo-zone:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff36b,#ff8b21,#ff4fc3,#a86bff,#36dfff,#fff36b);box-shadow:0 0 17px #ffdb65,0 0 34px #f14bc7;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-frame{position:relative;width:174px;height:174px;border:5px solid #fff2a0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#ffb8df,#6e2d9e 75%);display:grid;place-items:center;color:#fff;text-shadow:0 2px 4px #390044}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:none}.photo-hint{font-size:13px;font-weight:1000;line-height:1.25;padding:8px;text-align:center;display:grid;place-items:center;width:100%;height:100%}
+.heart-left,.heart-right{position:absolute;top:46%;font-size:34px;filter:drop-shadow(0 0 8px #ff329d);z-index:2}.heart-left{left:3%}.heart-right{right:3%}
+.sides{position:absolute;top:52%;font-size:35px;line-height:1.4;filter:drop-shadow(0 0 8px #ff329d);z-index:-1}.sides.left{left:2%}.sides.right{right:2%}
+.namebox{width:min(92%,420px);margin:7px auto;padding:8px 10px;border:3px solid #ff8bd8;border-radius:18px;background:linear-gradient(90deg,#fff,#ffe5f7);box-shadow:0 0 14px #ff45b8}
+label{display:block;color:#6a145f;font-size:14px;font-weight:1000;margin:0 0 5px}
+input[type=text]{width:100%;padding:10px;border:2px solid #ff7acb;border-radius:12px;background:#fff;color:#321047;text-align:center;font-size:20px;font-weight:900;outline:none}
+.preview{color:#8b176e;font-size:14px;font-weight:900;margin-top:5px}
+.pick{background:linear-gradient(90deg,#8d2cff,#d91a9a);color:white;border:2px solid #ffb9e9;padding:9px 17px;border-radius:30px;font-size:14px;font-weight:1000;box-shadow:0 0 14px #d93eff;cursor:pointer}
+.clear{background:#fff;color:#7d126c;border:1px solid #ff9fe0;padding:7px 12px;border-radius:20px;font-weight:900;cursor:pointer}
+.photo-actions{display:flex;justify-content:center;gap:8px;margin:4px auto 8px}
+.greeting{font-size:14px;line-height:1.4;font-weight:800;margin:6px auto 8px;color:#ffe7fa}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(96%,430px);margin:8px auto 9px}
+.unit{padding:6px 2px;border:2px solid #ffae39;border-radius:11px;background:linear-gradient(180deg,#210a16,#070711);box-shadow:0 0 10px #ff4b37}
+.num{font-size:clamp(25px,6vw,34px);font-weight:1000;color:#fff;text-shadow:0 0 9px #ffbb40}.unit small{display:block;font-size:13px;font-weight:900;color:#fff3d1}
+.invite{font-size:15px;font-weight:1000;color:#fff0a8;margin:8px auto 10px}
+.share{width:min(92%,420px);padding:12px 10px;border-radius:38px;border:3px solid #a7ffb7;background:linear-gradient(180deg,#10df55,#008b37);color:#fff;font-size:clamp(17px,4.5vw,22px);font-weight:1000;box-shadow:0 0 17px #19f76d;cursor:pointer;text-shadow:0 2px 2px #005622}
+.party{margin:8px auto 0;padding:7px 17px;border-radius:25px;background:#ffe56b;color:#6d174e;border:2px solid #fff;font-weight:1000;cursor:pointer}
+.roses{position:absolute;bottom:4px;font-size:clamp(32px,8vw,47px);line-height:1.15;filter:drop-shadow(0 0 7px #ff174f);z-index:-1}.roses.left{left:1px}.roses.right{right:1px}
+.footer{font-size:17px;font-weight:1000;color:#ffe36a;margin:10px auto 0;text-shadow:0 0 9px #ffb12b}
+@media(max-width:390px){.poster{padding:8px 8px 12px}.photo-zone{width:166px;height:166px}.photo-frame{width:150px;height:150px}.year{font-size:78px}.top-ribbon{font-size:18px}}
+
+/* polished poster finish */
+body{background:radial-gradient(ellipse at 50% 48%,#063c91 0%,#031b50 42%,#01091f 100%)}
+body:before{background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#69d9ff 1px,transparent 2px),radial-gradient(#ffd65c 1px,transparent 2px);background-size:31px 31px,47px 47px,83px 83px;background-position:0 0,15px 20px,33px 10px;opacity:.5}
+.poster{width:min(500px,100%);min-height:0;padding:8px 12px 13px;border:3px solid #ffd45e;border-radius:22px;background:linear-gradient(180deg,rgba(1,14,53,.97),rgba(4,25,76,.96) 55%,rgba(1,8,34,.98));box-shadow:0 0 25px #42bfff88,inset 0 0 32px #ffb52c33}
+.poster:before{background:radial-gradient(circle at 8% 24%,#ffb72b44,transparent 24%),radial-gradient(circle at 92% 26%,#e42bff44,transparent 24%),radial-gradient(ellipse at 50% 70%,#0b8aff55,transparent 42%)}
+.crown{font-size:48px;margin-bottom:-2px;filter:drop-shadow(0 0 11px #ffd84e)}
+.top-ribbon{width:92%;padding:8px 8px;border-radius:9px 9px 18px 18px;background:linear-gradient(180deg,#ff4740,#a5001b);border:2px solid #ffe07b;box-shadow:0 5px 0 #600014,0 0 20px #ff5b47;font-size:clamp(19px,5vw,26px);letter-spacing:.4px}
+h1{font-size:clamp(34px,8.5vw,48px);margin:11px 0 -1px;color:#fff2a2;text-shadow:0 2px #d88b00,0 4px #7d3900,0 0 18px #ffcc46}
+.year{font-size:clamp(88px,21vw,118px);line-height:.9;color:#ffe36a;-webkit-text-stroke:1px #fff4b7;text-shadow:0 3px #e88a00,0 7px #7a3500,0 0 24px #ffbd32}
+.sub-ribbon{margin:8px auto 8px;background:linear-gradient(90deg,#c20c74,#5c168d,#c20c74);border-color:#ffcf69;box-shadow:0 0 16px #ff4dc5}
+.photo-zone{width:176px;height:176px;margin:5px auto 7px}
+.photo-frame{width:160px;height:160px;border:5px solid #fff1a0;background:radial-gradient(circle,#2e9c2b,#07561f 80%)}
+.photo-zone:before{background:conic-gradient(#fff5a0,#ffb52b,#fff,#ffcf47,#e94cbb,#fff5a0);box-shadow:0 0 17px #ffdb65,0 0 32px #ffb52b}
+.namebox{width:min(90%,410px);margin:7px auto;padding:8px 10px;border:3px solid #ffca5c;background:linear-gradient(90deg,#fff,#fff0d9);box-shadow:0 0 15px #ffb52b}
+input[type=text]{border-color:#e9a32b;font-size:19px}
+.pick{background:linear-gradient(90deg,#0758c9,#a315ad);border-color:#ffe07b;box-shadow:0 0 13px #39baff}
+.count{gap:6px;margin:8px auto 8px}
+.unit{border-color:#ffcc53;box-shadow:0 0 11px #ff9d24;background:linear-gradient(180deg,#160b16,#030714)}
+.share{background:linear-gradient(180deg,#22e65d,#00852e);border-color:#c3ffc8;box-shadow:0 0 18px #27ff70}
+.footer{color:#ffe17a}
+.roses{filter:drop-shadow(0 0 8px #ff304d)}
+.greeting{color:#fff7d7;text-shadow:0 1px 4px #00143c}
+@media(max-width:390px){.poster{padding:7px 7px 11px}.photo-zone{width:160px;height:160px}.photo-frame{width:146px;height:146px}.year{font-size:78px}}
+
+/* compact mobile dashboard: fit the greeting on one screen */
+@media(max-width:600px){
+  main{padding:3px 4px}
+  .poster{width:100%;padding:4px 6px 6px;border-width:2px;border-radius:13px}
+  .crown{font-size:25px;line-height:.95;margin:0 auto}
+  .top-ribbon{width:94%;padding:4px 6px;font-size:14px;line-height:1.15}
+  h1{font-size:25px;line-height:1;margin:4px 0 0}
+  .year{font-size:clamp(55px,14vw,68px);line-height:.86}
+  .sub-ribbon{font-size:13px;padding:4px 9px;margin:4px auto}
+  .photo-zone{width:112px;height:112px;margin:3px auto 4px}
+  .photo-frame{width:100px;height:100px;border-width:4px}
+  .photo-hint{font-size:11px;line-height:1.2;padding:5px}
+  .heart-left,.heart-right{font-size:23px;top:39%}
+  .sides{font-size:22px;top:47%;line-height:1.15}
+  .photo-actions{margin:2px auto 3px;gap:5px}
+  .pick{font-size:11px;padding:5px 12px}
+  .clear{font-size:10px;padding:4px 8px}
+  .greeting{font-size:11px;line-height:1.22;margin:3px auto 4px}
+  .namebox{width:94%;margin:4px auto;padding:5px 7px;border-width:2px;border-radius:13px}
+  label{font-size:12px;margin-bottom:3px}
+  input[type=text]{font-size:16px;padding:7px;border-width:2px}
+  .preview{font-size:11px;margin-top:2px}
+  .count{gap:4px;margin:4px auto;width:96%}
+  .unit{padding:3px 1px;border-radius:8px;border-width:1.5px}
+  .num{font-size:23px;line-height:1.05}
+  .unit small{font-size:10px}
+  .invite{font-size:12px;margin:4px auto 5px}
+  .share{width:94%;font-size:17px;padding:8px 8px;border-width:2px}
+  .party{font-size:11px;margin:4px auto 0;padding:4px 12px}
+  .footer{font-size:12px;margin:3px auto 0}
+  .roses{font-size:25px;bottom:0}
+}
+@media(max-width:600px) and (max-height:850px){
+  .greeting{display:none}
+  .footer{display:none}
+  .sides{display:none}
