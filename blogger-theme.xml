@@ -8,7 +8,7 @@
 <!-- Google AdSense: publisher ca-pub-2474259778852022 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2474259778852022" crossorigin="anonymous"></script>
 <title>Happy New Year 2027</title>
-<style><![CDATA[
+<b:skin><![CDATA[
 
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,'Noto Sans Devanagari',sans-serif;color:#fff}
 body{min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#3a0874 0,#120735 52%,#02051b 100%);overflow-x:hidden}
@@ -794,7 +794,7 @@ body:after{
 #milkyway-credit a{color:inherit;text-decoration:underline}
 
 
-]]></style>
+]]></b:skin>
 </head>
 <body>
 <b:section id='main' class='main' maxwidgets='1' showaddelement='no'>
@@ -929,7 +929,9 @@ document.getElementById('party').onclick=()=&gt;{launch(.2);setTimeout(()=&gt;la
 })();
 &lt;/script&gt;</b:widget-setting>
 </b:widget-settings>
-<b:includable id='main'><data:content/></b:includable>
+<b:includable id='main'>
+<div class='widget-content'><data:content/></div>
+</b:includable>
 </b:widget>
 </b:section>
 </body>
